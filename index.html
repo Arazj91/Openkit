@@ -645,9 +645,173 @@
       color: #fff;
     }
 
+
+    /* Visual Polish & Micro-interactions (v6) */
+    .workspace.active {
+      animation: wsFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes wsFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Softer borders & refined light mode palette */
+    [data-theme="dark"] {
+      --border: rgba(148, 163, 184, 0.16);
+      --border-focus: #818cf8;
+    }
+    [data-theme="light"] {
+      --bg-base: #f5f7fb;
+      --bg-surface: #ffffff;
+      --bg-card: #eef2f7;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-focus: #4f46e5;
+    }
+
+    /* Elevated pane cards with subtle focus glow */
+    .pane-card {
+      box-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.18);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pane-card:focus-within {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      box-shadow: 0 8px 28px -8px rgba(var(--accent-rgb), 0.2);
+    }
+    [data-theme="light"] .pane-card {
+      box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Better code/text readability */
+    textarea {
+      line-height: 1.6;
+      padding: 0.9rem 1rem;
+    }
+
+    /* Tabular numbers for counters & stats */
+    #stat-words, #stat-chars, #stat-sentences, #stat-read-time,
+    #ar-result, #pass-entropy, input[type="number"] {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Fade mask on top category bar edges for smooth horizontal scroll */
+    #top-category-bar {
+      -webkit-mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+      mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+      padding-left: 1.75rem;
+      padding-right: 1.75rem;
+    }
+
+    /* Polished toast with status dot */
+    #toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(10px);
+    }
+    #toast::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    /* Subtle button press feedback */
+    button:active:not(:disabled), .btn:active:not(:disabled), .cat-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Clean thin scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+
+    /* 2-Second Opaque Entrance Animation */
+    #site-intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      padding: 1.5rem;
+      text-align: center;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.22), transparent 62%);
+      pointer-events: all;
+      animation: introSplashFade 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .intro-logo-box {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-surface);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      box-shadow: 0 18px 45px -10px rgba(99, 102, 241, 0.65);
+      animation: introLogoPop 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .intro-brand-text {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: introLogoPop 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .intro-quote {
+      max-width: 480px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      animation: introLogoPop 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes introLogoPop {
+      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+      20% { opacity: 1; transform: scale(1.02) translateY(0); }
+      82% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.97) translateY(-8px); }
+    }
+    @keyframes introSplashFade {
+      0% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    body.intro-ready #main,
+    body.intro-ready #sidebar {
+      opacity: 0;
+      visibility: hidden;
+    }
+    body.intro-done #main,
+    body.intro-done #sidebar {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease;
+    }
+
   </style>
 </head>
-<body>
+<body class="intro-ready">
+  <div id="site-intro-overlay" aria-hidden="true">
+    <div class="intro-logo-box">
+      <img src="./logo.png" alt="OpenKit" style="width:54px; height:54px; object-fit:contain;" onerror="this.style.display='none'">
+    </div>
+    <div class="intro-brand-text">OpenKit</div>
+    <p class="intro-quote" data-i18n="introQuote">Great tools don’t just save time—they keep your ideas yours.</p>
+  </div>
 
   <div id="sidebar-overlay"></div>
 
@@ -681,46 +845,46 @@
       <div class="nav-group-title" data-i18n="catAI">AI & Vision</div>
       <li><a class="nav-item" data-tool="bg-remover">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m15 4 4 4L8 19l-4 1 1-4L15 4z"/><circle cx="18" cy="18" r="3"/></svg>
-        AI Background Remover <span class="badge">ON-DEVICE</span>
+        <span data-i18n="tBgRemover">AI Background Remover</span> <span class="badge" data-i18n="bOnDevice">ON-DEVICE</span>
       </a></li>
 
       <div class="nav-group-title" data-i18n="catData">Formatters & Data</div>
-      <li><a class="nav-item" data-tool="json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2m8-18h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg>JSON Formatter</a></li>
-      <li><a class="nav-item" data-tool="xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>XML Formatter</a></li>
-      <li><a class="nav-item" data-tool="sql"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>SQL Formatter</a></li>
-      <li><a class="nav-item" data-tool="yaml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 3h16M4 21h16M10 8l4 8M14 8l-4 8"/></svg>YAML &harr; JSON</a></li>
-      <li><a class="nav-item" data-tool="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2m-2 4h4m4-4h.01"/></svg>CSV to JSON</a></li>
-      <li><a class="nav-item" data-tool="json2csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8m-8 4h8"/></svg>JSON to CSV</a></li>
-      <li><a class="nav-item" data-tool="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 18h4v-4h-4v4zM3 6h4V2H3v4zm7 16h4v-4h-4v4zm0-10h4V8h-4v4zM5 6v10h5"/></svg>JSON Tree Viewer</a></li>
-      <li><a class="nav-item" data-tool="timestamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Unix Timestamp</a></li>
+      <li><a class="nav-item" data-tool="json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2m8-18h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg><span data-i18n="tJson">JSON Formatter</span></a></li>
+      <li><a class="nav-item" data-tool="xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-i18n="tXml">XML Formatter</span></a></li>
+      <li><a class="nav-item" data-tool="sql"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span data-i18n="tSql">SQL Formatter</span></a></li>
+      <li><a class="nav-item" data-tool="yaml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 3h16M4 21h16M10 8l4 8M14 8l-4 8"/></svg><span data-i18n="tYaml">YAML &harr; JSON</span></a></li>
+      <li><a class="nav-item" data-tool="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2m-2 4h4m4-4h.01"/></svg><span data-i18n="tCsvToJson">CSV to JSON</span></a></li>
+      <li><a class="nav-item" data-tool="json2csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8m-8 4h8"/></svg><span data-i18n="tJsonToCsv">JSON to CSV</span></a></li>
+      <li><a class="nav-item" data-tool="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 18h4v-4h-4v4zM3 6h4V2H3v4zm7 16h4v-4h-4v4zm0-10h4V8h-4v4zM5 6v10h5"/></svg><span data-i18n="tTree">JSON Tree Viewer</span></a></li>
+      <li><a class="nav-item" data-tool="timestamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="tTimestamp">Unix Timestamp</span></a></li>
 
       <div class="nav-group-title" data-i18n="catSec">Encoders & Security</div>
-      <li><a class="nav-item" data-tool="base64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15V9h3a2 2 0 1 1 0 4H7m7 2V9h3a2 2 0 1 1 0 4h-3"/></svg>Base64 Encode/Decode</a></li>
-      <li><a class="nav-item" data-tool="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>URL Encode/Decode</a></li>
-      <li><a class="nav-item" data-tool="html-entities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"/></svg>HTML Entities</a></li>
-      <li><a class="nav-item" data-tool="jwt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>JWT Decoder</a></li>
-      <li><a class="nav-item" data-tool="hash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>Hash Generator (SHA)</a></li>
-      <li><a class="nav-item" data-tool="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-3-1l2 2m-6 3l1 1-6 6H4v-3l6-6 1 1z"/></svg>Password Generator</a></li>
-      <li><a class="nav-item" data-tool="uuid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>UUID Generator</a></li>
+      <li><a class="nav-item" data-tool="base64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15V9h3a2 2 0 1 1 0 4H7m7 2V9h3a2 2 0 1 1 0 4h-3"/></svg><span data-i18n="tBase64">Base64 Encode/Decode</span></a></li>
+      <li><a class="nav-item" data-tool="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i18n="tUrl">URL Encode/Decode</span></a></li>
+      <li><a class="nav-item" data-tool="html-entities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"/></svg><span data-i18n="tEntities">HTML Entities</span></a></li>
+      <li><a class="nav-item" data-tool="jwt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="tJwt">JWT Decoder</span></a></li>
+      <li><a class="nav-item" data-tool="hash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg><span data-i18n="tHash">Hash Generator (SHA)</span></a></li>
+      <li><a class="nav-item" data-tool="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-3-1l2 2m-6 3l1 1-6 6H4v-3l6-6 1 1z"/></svg><span data-i18n="tPassword">Password Generator</span></a></li>
+      <li><a class="nav-item" data-tool="uuid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i18n="tUuid">UUID Generator</span></a></li>
 
       <div class="nav-group-title" data-i18n="catWeb">Web & Media Utilities</div>
-      <li><a class="nav-item" data-tool="img-compress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Image Compressor</a></li>
-      <li><a class="nav-item" data-tool="qrcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>QR Code Generator</a></li>
-      <li><a class="nav-item" data-tool="html-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>HTML Live Preview</a></li>
-      <li><a class="nav-item" data-tool="html-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg>HTML Minifier</a></li>
-      <li><a class="nav-item" data-tool="css-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10"/></svg>CSS Minifier</a></li>
-      <li><a class="nav-item" data-tool="js-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>JS Minifier</a></li>
-      <li><a class="nav-item" data-tool="markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19V5h4l4 5 4-5h4v14h-4V11l-4 5-4-5v8z"/></svg>Markdown Preview</a></li>
-      <li><a class="nav-item" data-tool="diff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>Text Diff Checker</a></li>
-      <li><a class="nav-item" data-tool="regex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/></svg>Regex Tester</a></li>
-      <li><a class="nav-item" data-tool="color"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.38-.15-.74-.42-1.01-.27-.27-.42-.64-.42-1.02 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-5.5-4.5-10-10-10z"/></svg>Color Converter</a></li>
-      <li><a class="nav-item" data-tool="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Word Counter</a></li>
-      <li><a class="nav-item" data-tool="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 15 4-8 4 8M4 13h6M15 9h5l-5 6h5"/></svg>Case Converter</a></li>
+      <li><a class="nav-item" data-tool="img-compress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="tImgCompress">Image Compressor</span></a></li>
+      <li><a class="nav-item" data-tool="qrcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span data-i18n="tQr">QR Code Generator</span></a></li>
+      <li><a class="nav-item" data-tool="html-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="tHtmlPrev">HTML Live Preview</span></a></li>
+      <li><a class="nav-item" data-tool="html-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg><span data-i18n="tHtmlMini">HTML Minifier</span></a></li>
+      <li><a class="nav-item" data-tool="css-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="tCssMini">CSS Minifier</span></a></li>
+      <li><a class="nav-item" data-tool="js-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span data-i18n="tJsMini">JS Minifier</span></a></li>
+      <li><a class="nav-item" data-tool="markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19V5h4l4 5 4-5h4v14h-4V11l-4 5-4-5v8z"/></svg><span data-i18n="tMarkdown">Markdown Preview</span></a></li>
+      <li><a class="nav-item" data-tool="diff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg><span data-i18n="tDiff">Text Diff Checker</span></a></li>
+      <li><a class="nav-item" data-tool="regex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/></svg><span data-i18n="tRegex">Regex Tester</span></a></li>
+      <li><a class="nav-item" data-tool="color"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.38-.15-.74-.42-1.01-.27-.27-.42-.64-.42-1.02 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-5.5-4.5-10-10-10z"/></svg><span data-i18n="tColor">Color Converter</span></a></li>
+      <li><a class="nav-item" data-tool="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span data-i18n="tWords">Word Counter</span></a></li>
+      <li><a class="nav-item" data-tool="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 15 4-8 4 8M4 13h6M15 9h5l-5 6h5"/></svg><span data-i18n="tCase">Case Converter</span></a></li>
 
       <div class="nav-group-title" data-i18n="catCalc">Calculators & Generators</div>
-      <li><a class="nav-item" data-tool="base-conv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>Number Base Converter</a></li>
-      <li><a class="nav-item" data-tool="lorem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h12"/></svg>Lorem Ipsum Generator</a></li>
-      <li><a class="nav-item" data-tool="aspect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>Aspect Ratio Calculator</a></li>
+      <li><a class="nav-item" data-tool="base-conv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg><span data-i18n="tBaseConv">Number Base Converter</span></a></li>
+      <li><a class="nav-item" data-tool="lorem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h12"/></svg><span data-i18n="tLorem">Lorem Ipsum Generator</span></a></li>
+      <li><a class="nav-item" data-tool="aspect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/></svg><span data-i18n="tAspect">Aspect Ratio Calculator</span></a></li>
     </ul>
 
     <div class="sidebar-footer" data-i18n="footerCredit">
@@ -788,20 +952,20 @@
     <!-- TOOL 1: AI Background Remover (UNTOUCHED) -->
     <section class="workspace" id="workspace-bg-remover">
       <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-        <p style="color:var(--text-muted); font-size: 0.875rem;">
+        <p style="color:var(--text-muted); font-size: 0.875rem;" data-i18n="bgDesc">
           Isolates foreground subjects and removes backdrops client-side using WASM/WebGPU models with zero server uploads.
         </p>
-        <div style="display: flex; gap: 0.5rem; align-items: center;">
-          <label style="font-size: 0.8rem; font-weight: 600; color:var(--text-muted);">Backdrop:</label>
+        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap:wrap;">
+          <label style="font-size: 0.8rem; font-weight: 600; color:var(--text-muted);" data-i18n="bgBackdropLabel">Backdrop:</label>
           <select id="bg-choice" style="padding: 0.35rem 0.6rem;">
-            <option value="transparent">Transparent (PNG)</option>
-            <option value="#ffffff">Solid White</option>
-            <option value="#000000">Solid Black</option>
-            <option value="#6366f1">Indigo Accent</option>
+            <option value="transparent" data-i18n="bgOptTrans">Transparent (PNG)</option>
+            <option value="#ffffff" data-i18n="bgOptWhite">Solid White</option>
+            <option value="#000000" data-i18n="bgOptBlack">Solid Black</option>
+            <option value="#6366f1" data-i18n="bgOptIndigo">Indigo Accent</option>
           </select>
           <button id="download-bg-btn" class="btn btn-primary" disabled>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Download PNG
+            <span data-i18n="bgDownload">Download PNG</span>
           </button>
         </div>
       </div>
@@ -809,8 +973,8 @@
       <div class="dropzone" id="bg-dropzone">
         <input type="file" id="bg-file-input" accept="image/jpeg,image/png,image/webp" style="display:none;" />
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--accent); margin-bottom: 0.5rem;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem;">Drop an image here or click to browse</h3>
-        <p style="font-size: 0.8rem; color:var(--text-muted);">Supports JPG, PNG, and WebP (Up to 15MB)</p>
+        <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem;" data-i18n="bgDropTitle">Drop an image here or click to browse</h3>
+        <p style="font-size: 0.8rem; color:var(--text-muted);" data-i18n="bgDropSub">Supports JPG, PNG, and WebP (Up to 15MB)</p>
       </div>
 
       <div class="progress-bar-container" id="bg-progress-container">
@@ -820,13 +984,13 @@
 
       <div class="split-pane" style="margin-top: 1.25rem;">
         <div class="pane-card">
-          <div class="pane-header"><span class="pane-title">Original</span></div>
+          <div class="pane-header"><span class="pane-title" data-i18n="bgOrig">Original</span></div>
           <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:1rem; overflow:hidden;">
             <img id="bg-orig-preview" alt="Original Upload Preview" style="max-width:100%; max-height:360px; object-fit:contain; border-radius:4px; display:none;" />
           </div>
         </div>
         <div class="pane-card">
-          <div class="pane-header"><span class="pane-title">Background Removed</span></div>
+          <div class="pane-header"><span class="pane-title" data-i18n="bgResult">Background Removed</span></div>
           <div id="bg-result-wrap" class="checkerboard" style="flex:1; display:flex; align-items:center; justify-content:center; padding:1rem; overflow:hidden;">
             <img id="bg-output-preview" alt="Background Removed Preview" style="max-width:100%; max-height:360px; object-fit:contain; display:none;" />
           </div>
@@ -1437,7 +1601,7 @@
         f1Title: '🚀 100% Local Processing', f1Desc: 'All data transformations, crypto hashing, and AI segmentation execute locally in your browser without sending files to any server.',
         f2Title: '🛠️ 31 Categorized Tools', f2Desc: 'Organized into AI & Vision, Formatters & Data, Encoders & Security, Web & Media, and Calculators & Generators.',
         f3Title: '🌍 4 Languages + RTL', f3Desc: 'Full interface support for English, Persian (فارسی), Spanish (Español), and Turkish (Türkçe) with automatic RTL switching.',
-        scSearch: 'Search', scTheme: 'Theme', scBg: 'BG Remover', heroBadge: '✨ 31 Tools • 100% Client-Side • 4 Languages', footerCredit: 'Built with 🚀 by Araz Jadidi'
+        scSearch: 'Search', scTheme: 'Theme', scBg: 'BG Remover', heroBadge: '✨ 31 Tools • 100% Client-Side • 4 Languages', footerCredit: 'Built with 🚀 by Araz Jadidi', tBgRemover: 'AI Background Remover', bOnDevice: 'ON-DEVICE', tJson: 'JSON Formatter', tXml: 'XML Formatter', tSql: 'SQL Formatter', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV to JSON', tJsonToCsv: 'JSON to CSV', tTree: 'JSON Tree Viewer', tTimestamp: 'Unix Timestamp', tBase64: 'Base64 Encode/Decode', tUrl: 'URL Encode/Decode', tEntities: 'HTML Entities', tJwt: 'JWT Decoder', tHash: 'Hash Generator (SHA)', tPassword: 'Password Generator', tUuid: 'UUID Generator', tImgCompress: 'Image Compressor', tQr: 'QR Code Generator', tHtmlPrev: 'HTML Live Preview', tHtmlMini: 'HTML Minifier', tCssMini: 'CSS Minifier', tJsMini: 'JS Minifier', tMarkdown: 'Markdown Preview', tDiff: 'Text Diff Checker', tRegex: 'Regex Tester', tColor: 'Color Converter', tWords: 'Word Counter', tCase: 'Case Converter', tBaseConv: 'Number Base Converter', tLorem: 'Lorem Ipsum Generator', tAspect: 'Aspect Ratio Calculator', introQuote: 'Great tools don’t just save time—they keep your ideas yours.', bgDesc: 'Isolates foreground subjects and removes backdrops client-side using WASM/WebGPU models with zero server uploads.', bgBackdropLabel: 'Backdrop:', bgOptTrans: 'Transparent (PNG)', bgOptWhite: 'Solid White', bgOptBlack: 'Solid Black', bgOptIndigo: 'Indigo Accent', bgDownload: 'Download PNG', bgDropTitle: 'Drop an image here or click to browse', bgDropSub: 'Supports JPG, PNG, and WebP (Up to 15MB)', bgOrig: 'Original', bgResult: 'Background Removed'
       },
       fa: {
         dir: 'rtl', home: 'خانه', search: 'جستجوی ابزارها...', privacy: '۱۰۰٪ پردازش محلی و امن',
@@ -1449,7 +1613,7 @@
         f1Title: '🚀 پردازش ۱۰۰٪ محلی', f1Desc: 'تمام تبدیل‌ها، هش‌سازی رمزنگاری و هوش مصنوعی بدون آپلود روی سرور مستقیماً داخل مرورگر شما انجام می‌شود.',
         f2Title: '🛠️ ۳۱ ابزار دسته‌بندی‌شده', f2Desc: 'مرتب‌شده در ۵ دسته‌بندی تخصصی شامل هوش مصنوعی، داده‌ها، امنیت، وب و رسانه، و محاسبه‌گرها.',
         f3Title: '🌍 ۴ زبان + پشتیبانی از راست‌چین', f3Desc: 'پشتیبانی کامل از انگلیسی، فارسی، اسپانیایی و ترکی استانبولی با تغییر جهت خودکار صفحه (RTL).',
-        scSearch: 'جستجو', scTheme: 'تم', scBg: 'حذف پس‌زمینه', heroBadge: '✨ ۳۱ ابزار • پردازش کاملاً محلی • ۴ زبان', footerCredit: 'ساخته‌شده با 🚀 توسط آراز جدیدی'
+        scSearch: 'جستجو', scTheme: 'تم', scBg: 'حذف پس‌زمینه', heroBadge: '✨ ۳۱ ابزار • پردازش کاملاً محلی • ۴ زبان', footerCredit: 'ساخته‌شده با 🚀 توسط آراز جدیدی', tBgRemover: 'حذف‌کننده پس‌زمینه', bOnDevice: 'محلی', tJson: 'فرمت‌دهنده JSON', tXml: 'فرمت‌دهنده XML', tSql: 'فرمت‌دهنده SQL', tYaml: 'تبدیل YAML ↔ JSON', tCsvToJson: 'CSV به JSON', tJsonToCsv: 'JSON به CSV', tTree: 'نمایش درختی JSON', tTimestamp: 'تبدیل Timestamp', tBase64: 'رمزنگاری/رمزگشایی Base64', tUrl: 'کدگذاری/رمزگشایی URL', tEntities: 'موجودیت‌های HTML', tJwt: 'رمزگشای JWT', tHash: 'تولید هش (SHA)', tPassword: 'تولید رمز عبور', tUuid: 'تولید UUID', tImgCompress: 'فشرده‌ساز تصویر', tQr: 'تولید QR Code', tHtmlPrev: 'پیش‌نمایش زنده HTML', tHtmlMini: 'فشرده‌ساز HTML', tCssMini: 'فشرده‌ساز CSS', tJsMini: 'فشرده‌ساز JS', tMarkdown: 'پیش‌نمایش Markdown', tDiff: 'مقایسه متن (Diff)', tRegex: 'تست‌کننده Regex', tColor: 'تبدیل رنگ', tWords: 'شمارنده کلمات', tCase: 'تبدیل حروف', tBaseConv: 'تبدیل مبنای عدد', tLorem: 'تولید متن لورم', tAspect: 'محاسبه نسبت تصویر', introQuote: 'ابزارهای بزرگ فقط زمان نمی‌خرند؛ ایده‌های شما را در دستان خودتان نگه می‌دارند.', bgDesc: 'سوژه تصویر را جدا کرده و پس‌زمینه را به‌صورت کاملاً محلی با مدل‌های WASM/WebGPU و بدون ارسال به سرور حذف می‌کند.', bgBackdropLabel: 'پس‌زمینه:', bgOptTrans: 'شفاف (PNG)', bgOptWhite: 'سفید یکدست', bgOptBlack: 'مشکی یکدست', bgOptIndigo: 'نیلی شاخص', bgDownload: 'دانلود PNG', bgDropTitle: 'تصویر را اینجا رها کنید یا برای انتخاب کلیک کنید', bgDropSub: 'پشتیبانی از JPG، PNG و WebP (تا ۱۵ مگابایت)', bgOrig: 'اصلی', bgResult: 'پس‌زمینه حذف‌شده'
       },
       es: {
         dir: 'ltr', home: 'Inicio', search: 'Buscar herramientas...', privacy: '100% Privacidad Local',
@@ -1461,7 +1625,7 @@
         f1Title: '🚀 100% Procesamiento Local', f1Desc: 'Todas las transformaciones y la IA se ejecutan en tu navegador sin enviar datos a servidores.',
         f2Title: '🛠️ 31 Herramientas por Categoría', f2Desc: 'Organizadas en IA, Datos, Seguridad, Web y Multimedia, y Calculadoras.',
         f3Title: '🌍 4 Idiomas + RTL', f3Desc: 'Soporte completo para inglés, persa, español y turco con cambio automático de dirección.',
-        scSearch: 'Buscar', scTheme: 'Tema', scBg: 'Quitar Fondo', heroBadge: '✨ 31 Herramientas • 100% Local • 4 Idiomas', footerCredit: 'Creado con 🚀 por Araz Jadidi'
+        scSearch: 'Buscar', scTheme: 'Tema', scBg: 'Quitar Fondo', heroBadge: '✨ 31 Herramientas • 100% Local • 4 Idiomas', footerCredit: 'Creado con 🚀 por Araz Jadidi', tBgRemover: 'Eliminador de Fondo IA', bOnDevice: 'LOCAL', tJson: 'Formateador JSON', tXml: 'Formateador XML', tSql: 'Formateador SQL', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV a JSON', tJsonToCsv: 'JSON a CSV', tTree: 'Visor de Árbol JSON', tTimestamp: 'Marca de Tiempo Unix', tBase64: 'Codificar/Decodificar Base64', tUrl: 'Codificar/Decodificar URL', tEntities: 'Entidades HTML', tJwt: 'Decodificador JWT', tHash: 'Generador Hash (SHA)', tPassword: 'Generador de Contraseñas', tUuid: 'Generador UUID', tImgCompress: 'Compresor de Imágenes', tQr: 'Generador QR', tHtmlPrev: 'Vista Previa HTML', tHtmlMini: 'Minificador HTML', tCssMini: 'Minificador CSS', tJsMini: 'Minificador JS', tMarkdown: 'Vista Previa Markdown', tDiff: 'Comparador de Texto', tRegex: 'Probador Regex', tColor: 'Convertidor de Color', tWords: 'Contador de Palabras', tCase: 'Convertidor de Mayúsculas', tBaseConv: 'Convertidor de Bases', tLorem: 'Generador Lorem Ipsum', tAspect: 'Calculadora de Proporción', introQuote: 'Las grandes herramientas no solo ahorran tiempo: mantienen tus ideas solo tuyas.', bgDesc: 'Aísla el sujeto principal y elimina el fondo en tu dispositivo con modelos WASM/WebGPU, sin subir nada al servidor.', bgBackdropLabel: 'Fondo:', bgOptTrans: 'Transparente (PNG)', bgOptWhite: 'Blanco sólido', bgOptBlack: 'Negro sólido', bgOptIndigo: 'Índigo', bgDownload: 'Descargar PNG', bgDropTitle: 'Arrastra una imagen aquí o haz clic para elegir', bgDropSub: 'Admite JPG, PNG y WebP (hasta 15 MB)', bgOrig: 'Original', bgResult: 'Fondo eliminado'
       },
       tr: {
         dir: 'ltr', home: 'Ana Sayfa', search: 'Araç ara...', privacy: '%100 İstemci Taraflı Gizlilik',
@@ -1473,7 +1637,7 @@
         f1Title: '🚀 %100 Yerel İşlem', f1Desc: 'Tüm işlemler ve yapay zeka modelleri sunucuya dosya yüklemeden tarayıcınızda çalışır.',
         f2Title: '🛠️ 31 Kategorize Araç', f2Desc: 'Yapay Zeka, Veri, Güvenlik, Web/Medya ve Hesaplayıcılar olarak düzenlenmiştir.',
         f3Title: '🌍 4 Dil + RTL Desteği', f3Desc: 'İngilizce, Farsça, İspanyolca ve Türkçe tam arayüz desteği.',
-        scSearch: 'Ara', scTheme: 'Tema', scBg: 'Arka Plan', heroBadge: '✨ 31 Araç • %100 Yerel • 4 Dil', footerCredit: 'Araz Jadidi tarafından 🚀 ile geliştirildi'
+        scSearch: 'Ara', scTheme: 'Tema', scBg: 'Arka Plan', heroBadge: '✨ 31 Araç • %100 Yerel • 4 Dil', footerCredit: 'Araz Jadidi tarafından 🚀 ile geliştirildi', tBgRemover: 'Yapay Zeka Arka Plan Silici', bOnDevice: 'YEREL', tJson: 'JSON Biçimlendirici', tXml: 'XML Biçimlendirici', tSql: 'SQL Biçimlendirici', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV → JSON', tJsonToCsv: 'JSON → CSV', tTree: 'JSON Ağaç Görünümü', tTimestamp: 'Unix Zaman Damgası', tBase64: 'Base64 Kodla/Çöz', tUrl: 'URL Kodla/Çöz', tEntities: 'HTML Varlıkları', tJwt: 'JWT Çözücü', tHash: 'Hash Üretici (SHA)', tPassword: 'Şifre Üretici', tUuid: 'UUID Üretici', tImgCompress: 'Görsel Sıkıştırıcı', tQr: 'QR Kod Üretici', tHtmlPrev: 'Canlı HTML Önizleme', tHtmlMini: 'HTML Küçültücü', tCssMini: 'CSS Küçültücü', tJsMini: 'JS Küçültücü', tMarkdown: 'Markdown Önizleme', tDiff: 'Metin Karşılaştırma', tRegex: 'Regex Test Aracı', tColor: 'Renk Dönüştürücü', tWords: 'Kelime Sayacı', tCase: 'Harf Dönüştürücü', tBaseConv: 'Sayı Tabanı Dönüştürücü', tLorem: 'Lorem Ipsum Üretici', tAspect: 'En-Boy Oranı Hesaplayıcı', introQuote: 'İyi araçlar sadece zaman kazandırmaz; fikirlerinizi yalnızca size ait tutar.', bgDesc: 'Ön plandaki nesneyi ayırır ve sunucuya yükleme yapmadan WASM/WebGPU modelleriyle arka planı tarayıcıda siler.', bgBackdropLabel: 'Arka plan:', bgOptTrans: 'Şeffaf (PNG)', bgOptWhite: 'Düz Beyaz', bgOptBlack: 'Düz Siyah', bgOptIndigo: 'İndigo Vurgu', bgDownload: 'PNG İndir', bgDropTitle: 'Görseli buraya bırakın veya seçmek için tıklayın', bgDropSub: 'JPG, PNG ve WebP destekler (15 MB’a kadar)', bgOrig: 'Orijinal', bgResult: 'Arka Plan Silindi'
       }
     };
 
@@ -2281,6 +2445,14 @@
     };
     $('ar-w').oninput = calcAR; $('ar-h').oninput = calcAR;
     calcAR();
+
+    setTimeout(() => {
+      document.body.classList.remove('intro-ready');
+      document.body.classList.add('intro-done');
+      const overlayIntro = $('site-intro-overlay');
+      if (overlayIntro) overlayIntro.remove();
+    }, 2000);
+
   </script>
 </body>
 </html>

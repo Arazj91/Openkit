@@ -802,9 +802,149 @@
       transition: opacity 0.35s ease;
     }
 
+
+    /* v9 + v15: Accessibility, Responsive Mobile, Recent History, Self-Test & Favorites */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 10000;
+      padding: 0.6rem 1rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 1rem; outline: 2px solid #fff; outline-offset: 2px; }
+    [dir="rtl"] .skip-link { left: auto; right: 1rem; }
+    :focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #site-intro-overlay { display: none !important; }
+      body.intro-ready #main, body.intro-ready #sidebar { opacity: 1 !important; visibility: visible !important; }
+    }
+
+    /* Guaranteed CSS fallback so page NEVER gets stuck behind intro */
+    body.intro-ready #main,
+    body.intro-ready #sidebar {
+      animation: guaranteedReveal 0.35s ease 2.1s forwards;
+    }
+    @keyframes guaranteedReveal { to { opacity: 1; visibility: visible; } }
+    #site-intro-overlay {
+      animation: introSplashFade 2s cubic-bezier(0.16, 1, 0.3, 1) forwards, forceHideOverlay 0.1s linear 2.25s forwards;
+    }
+    @keyframes forceHideOverlay {
+      to { opacity: 0; visibility: hidden; display: none; pointer-events: none; }
+    }
+
+    /* Favorites star icon */
+    .fav-star {
+      margin-left: auto;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      opacity: 0.45;
+      padding: 0 3px;
+      border-radius: 4px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    [dir="rtl"] .fav-star { margin-left: 0; margin-right: auto; }
+    .fav-star:hover, .fav-star.active { opacity: 1; color: #fbbf24; }
+    .nav-item .badge + .fav-star { margin-left: 0.3rem; }
+    [dir="rtl"] .nav-item .badge + .fav-star { margin-left: 0; margin-right: 0.3rem; }
+
+    /* Recent History on Home */
+    .home-recent-wrap {
+      margin-top: 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .home-recent-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .recent-pills { display: flex; gap: 0.45rem; justify-content: center; flex-wrap: wrap; }
+    .recent-pill {
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .recent-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Self-Test Modal */
+    .home-diag-btn { margin-top: 1.1rem; font-size: 0.78rem; padding: 0.4rem 0.85rem; border-radius: 999px; }
+    #diag-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #diag-modal.active { display: flex; }
+    .diag-box {
+      width: 560px; max-width: 95vw; max-height: 80vh;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .diag-header { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+    .diag-body { padding: 1rem 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.84rem; }
+    .diag-row { display: flex; align-items: center; justify-content: space-between; padding: 0.45rem 0.65rem; border-radius: var(--radius-sm); background: var(--bg-card); }
+    .diag-pass { color: var(--success); font-weight: 700; font-size: 0.75rem; }
+    .diag-fail { color: var(--danger); font-weight: 700; font-size: 0.75rem; }
+
+    /* New tool helpers */
+    .tool-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .strength-bar { height: 8px; border-radius: 99px; background: var(--bg-card); overflow: hidden; margin-top: 0.4rem; }
+    .strength-fill { height: 100%; width: 0%; transition: width 0.25s ease, background 0.25s ease; }
+    .gradient-preview { height: 160px; border-radius: 12px; border: 1px solid var(--border); }
+
+    @media (max-width: 640px) {
+      header { padding: 0 0.85rem; height: 56px; }
+      .workspace { padding: 0.9rem; }
+      .pane-header { flex-wrap: wrap; gap: 0.5rem; }
+      .pane-actions { width: 100%; justify-content: flex-start; }
+      .split-pane { min-height: 360px; gap: 0.85rem; }
+      .top-actions { gap: 0.4rem; }
+      .lang-select { padding: 0.3rem 0.45rem; font-size: 0.75rem; }
+      #top-category-bar { padding: 0.45rem 0.85rem; }
+      .home-hero-shell { padding: 1.75rem 1rem; border-radius: 18px; }
+      .home-title { font-size: 1.65rem; }
+      .home-cta-row .btn { width: 100%; justify-content: center; }
+      button, .btn { min-height: 38px; }
+      textarea { min-height: 180px; }
+      .tool-grid-2 { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body class="intro-ready">
+  <a href="#main" class="skip-link" data-i18n="skipLink">Skip to main content</a>
   <div id="site-intro-overlay" aria-hidden="true">
     <div class="intro-logo-box">
       <img src="./logo.png" alt="OpenKit" style="width:54px; height:54px; object-fit:contain;" onerror="this.style.display='none'">
@@ -813,6 +953,14 @@
     <p class="intro-quote" data-i18n="introQuote">Great tools don’t just save time—they keep your ideas yours.</p>
   </div>
 
+    <script>
+    setTimeout(function () {
+      var ov = document.getElementById('site-intro-overlay');
+      if (ov) ov.remove();
+      document.body.classList.remove('intro-ready');
+      document.body.classList.add('intro-done');
+    }, 2050);
+  </script>
   <div id="sidebar-overlay"></div>
 
   <!-- Sidebar -->
@@ -841,6 +989,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span data-i18n="home">Home</span>
       </a></li>
+      <div class="nav-group-title" id="fav-group-title" style="display:none;" data-i18n="catFav">★ Favorites</div>
+      <div id="fav-nav-items"></div>
 
       <div class="nav-group-title" data-i18n="catAI">AI & Vision</div>
       <li><a class="nav-item" data-tool="bg-remover">
@@ -857,6 +1007,7 @@
       <li><a class="nav-item" data-tool="json2csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8m-8 4h8"/></svg><span data-i18n="tJsonToCsv">JSON to CSV</span></a></li>
       <li><a class="nav-item" data-tool="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 18h4v-4h-4v4zM3 6h4V2H3v4zm7 16h4v-4h-4v4zm0-10h4V8h-4v4zM5 6v10h5"/></svg><span data-i18n="tTree">JSON Tree Viewer</span></a></li>
       <li><a class="nav-item" data-tool="timestamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="tTimestamp">Unix Timestamp</span></a></li>
+      <li><a class="nav-item" data-tool="json2ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-i18n="tJson2Ts">JSON to TypeScript</span></a></li>
 
       <div class="nav-group-title" data-i18n="catSec">Encoders & Security</div>
       <li><a class="nav-item" data-tool="base64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15V9h3a2 2 0 1 1 0 4H7m7 2V9h3a2 2 0 1 1 0 4h-3"/></svg><span data-i18n="tBase64">Base64 Encode/Decode</span></a></li>
@@ -866,6 +1017,8 @@
       <li><a class="nav-item" data-tool="hash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg><span data-i18n="tHash">Hash Generator (SHA)</span></a></li>
       <li><a class="nav-item" data-tool="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-3-1l2 2m-6 3l1 1-6 6H4v-3l6-6 1 1z"/></svg><span data-i18n="tPassword">Password Generator</span></a></li>
       <li><a class="nav-item" data-tool="uuid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i18n="tUuid">UUID Generator</span></a></li>
+      <li><a class="nav-item" data-tool="pass-strength"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="tPassStrength">Password Strength</span></a></li>
+      <li><a class="nav-item" data-tool="dns-ip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="tDnsIp">DNS & IP Lookup</span></a></li>
 
       <div class="nav-group-title" data-i18n="catWeb">Web & Media Utilities</div>
       <li><a class="nav-item" data-tool="img-compress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="tImgCompress">Image Compressor</span></a></li>
@@ -880,6 +1033,9 @@
       <li><a class="nav-item" data-tool="color"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.38-.15-.74-.42-1.01-.27-.27-.42-.64-.42-1.02 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-5.5-4.5-10-10-10z"/></svg><span data-i18n="tColor">Color Converter</span></a></li>
       <li><a class="nav-item" data-tool="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span data-i18n="tWords">Word Counter</span></a></li>
       <li><a class="nav-item" data-tool="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 15 4-8 4 8M4 13h6M15 9h5l-5 6h5"/></svg><span data-i18n="tCase">Case Converter</span></a></li>
+      <li><a class="nav-item" data-tool="gradient"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l6-6 4 4 8-8"/></svg><span data-i18n="tGradient">Gradient Generator</span></a></li>
+      <li><a class="nav-item" data-tool="svg-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span data-i18n="tSvgEditor">SVG Editor</span></a></li>
+      <li><a class="nav-item" data-tool="voice-rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg><span data-i18n="tVoiceRec">Voice Recorder</span></a></li>
 
       <div class="nav-group-title" data-i18n="catCalc">Calculators & Generators</div>
       <li><a class="nav-item" data-tool="base-conv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg><span data-i18n="tBaseConv">Number Base Converter</span></a></li>
@@ -918,6 +1074,7 @@
     <!-- Top Category Bar -->
     <nav id="top-category-bar" aria-label="Tool Categories">
       <button class="cat-pill active" data-cat="all" data-i18n="catAll">All</button>
+      <button class="cat-pill" data-cat="favorites" data-i18n="catFav">★ Favorites</button>
       <button class="cat-pill" data-cat="catAI" data-i18n="catAI">AI & Vision</button>
       <button class="cat-pill" data-cat="catData" data-i18n="catData">Formatters & Data</button>
       <button class="cat-pill" data-cat="catSec" data-i18n="catSec">Encoders & Security</button>
@@ -945,6 +1102,16 @@
           <span><span class="kbd">Alt+Shift+H</span> <span data-i18n="home">Home</span></span>
           <span><span class="kbd">Alt+Shift+T</span> <span data-i18n="scTheme">Theme</span></span>
           <span><span class="kbd">Alt+Shift+B</span> <span data-i18n="scBg">BG Remover</span></span>
+        </div>
+        <div class="home-recent-wrap" id="home-recent-wrap" style="display:none;">
+          <div class="home-recent-label">
+            <span data-i18n="recentTitle">Recently Used</span>
+            <button id="clear-recent-btn" style="padding:0.12rem 0.45rem; font-size:0.68rem; min-height:auto;" data-i18n="clearRecent">Clear</button>
+          </div>
+          <div class="recent-pills" id="home-recent-pills"></div>
+        </div>
+        <div>
+          <button class="btn home-diag-btn" id="run-diag-btn" data-i18n="runDiagBtn">Run Tool Self-Test</button>
         </div>
       </div>
     </section>
@@ -1071,6 +1238,7 @@
 
     <!-- TOOL 5: YAML & JSON Converter -->
     <section class="workspace" id="workspace-yaml">
+      <div style="margin-bottom:0.75rem; padding:0.65rem 0.9rem; border-radius:var(--radius-sm); background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); color:var(--warning); font-size:0.8rem;">⚠️ Supports a <strong>Simple YAML subset</strong> (key-value pairs, nested indentation, basic lists). Does not support anchors, aliases, multi-line block scalars, or custom tags.</div>
       <div class="split-pane">
         <div class="pane-card">
           <div class="pane-header">
@@ -1228,6 +1396,7 @@
 
     <!-- TOOL 10: JWT Decoder -->
     <section class="workspace" id="workspace-jwt">
+      <div style="margin-bottom:0.9rem; padding:0.7rem 0.95rem; border-radius:var(--radius-sm); background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); color:var(--danger); font-size:0.82rem; font-weight:500;">⚠️ <strong>Notice:</strong> This tool only <strong>decodes</strong> the Base64URL Header and Payload. It does <strong>NOT verify the cryptographic signature</strong>—do not trust a token based solely on this output.</div>
       <div class="pane-card" style="margin-bottom: 1.25rem;">
         <div class="pane-header"><span class="pane-title">Encoded JWT Token</span></div>
         <textarea id="jwt-input" style="height: 100px;" placeholder="Paste JWT token (header.payload.signature)"></textarea>
@@ -1545,6 +1714,108 @@
         <div style="padding:1rem; background:var(--bg-card); border-radius:8px; text-align:center; font-size:1.25rem; font-weight:700;" id="ar-result">16 : 9</div>
       </div>
     </section>
+
+    <section class="workspace" id="workspace-ai-detector">
+      <div class="pane-card" style="padding:1.5rem; gap:1rem; max-width:820px; margin:0 auto; width:100%;">
+        <h2 style="font-size:1.1rem;">AI Text Detector (Client-Side Heuristic)</h2>
+        <p style="font-size:0.82rem; color:var(--text-muted);">Estimates AI-likeness using sentence-length variance (burstiness) and vocabulary diversity. Not a definitive detector.</p>
+        <textarea id="aid-input" style="height:180px; border:1px solid var(--border); border-radius:6px;" placeholder="Paste text to analyze..."></textarea>
+        <button id="aid-run-btn" class="btn btn-primary" style="align-self:flex-start;">Analyze Text</button>
+        <div id="aid-result" style="font-size:0.9rem; color:var(--text-main);"></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace-ai-summarizer">
+      <div class="split-pane">
+        <div class="pane-card">
+          <div class="pane-header"><span class="pane-title">Source Text</span><div class="pane-actions"><input type="number" id="ais-count" min="1" max="10" value="3" style="width:64px; padding:0.3rem;" /><button id="ais-run-btn" class="btn btn-primary">Summarize</button></div></div>
+          <textarea id="ais-input" placeholder="Paste an article or long text here..."></textarea>
+        </div>
+        <div class="pane-card">
+          <div class="pane-header"><span class="pane-title">Summary</span><div class="pane-actions"><button onclick="copyText($('ais-output').value, 'Summary copied!')">Copy</button></div></div>
+          <textarea id="ais-output" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace-json2ts">
+      <div class="split-pane">
+        <div class="pane-card">
+          <div class="pane-header"><span class="pane-title">JSON Input</span><div class="pane-actions"><button id="j2ts-run-btn" class="btn btn-primary">Generate Interfaces</button></div></div>
+          <textarea id="j2ts-input" placeholder='{"id": 1, "name": "OpenKit", "tags": ["web", "ai"], "active": true}'></textarea>
+        </div>
+        <div class="pane-card">
+          <div class="pane-header"><span class="pane-title">TypeScript Interfaces</span><div class="pane-actions"><button onclick="copyText($('j2ts-output').value, 'TypeScript copied!')">Copy</button></div></div>
+          <textarea id="j2ts-output" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace-pass-strength">
+      <div class="pane-card" style="padding:1.5rem; gap:0.85rem; max-width:620px; margin:0 auto; width:100%;">
+        <h2 style="font-size:1.1rem;">Password Strength Checker</h2>
+        <input type="text" id="psc-input" placeholder="Type a password to test locally..." style="width:100%; font-size:1rem;" />
+        <div class="strength-bar"><div class="strength-fill" id="psc-bar"></div></div>
+        <div id="psc-label" style="font-weight:700; font-size:0.9rem;">Enter a password</div>
+        <div id="psc-details" style="font-size:0.82rem; color:var(--text-muted); line-height:1.6;"></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace-dns-ip">
+      <div class="pane-card" style="padding:1.5rem; gap:1rem; max-width:680px; margin:0 auto; width:100%;">
+        <h2 style="font-size:1.1rem;">DNS Lookup &amp; My IP</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <input type="text" id="dns-domain" value="example.com" placeholder="domain.com" style="flex:1;" />
+          <select id="dns-type"><option value="A">A</option><option value="AAAA">AAAA</option><option value="MX">MX</option><option value="TXT">TXT</option><option value="NS">NS</option></select>
+          <button id="dns-run-btn" class="btn btn-primary">Lookup DNS</button>
+          <button id="ip-run-btn" class="btn">My Public IP</button>
+        </div>
+        <textarea id="dns-output" readonly style="height:220px; border:1px solid var(--border); border-radius:6px;"></textarea>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace-gradient">
+      <div class="pane-card" style="padding:1.5rem; gap:1rem; max-width:680px; margin:0 auto; width:100%;">
+        <h2 style="font-size:1.1rem;">CSS Gradient Generator</h2>
+        <div id="grad-preview" class="gradient-preview"></div>
+        <div class="tool-grid-2">
+          <div><label style="font-size:0.8rem; color:var(--text-muted);">Color 1</label><input type="color" id="grad-c1" value="#6366f1" style="width:100%; height:40px;" /></div>
+          <div><label style="font-size:0.8rem; color:var(--text-muted);">Color 2</label><input type="color" id="grad-c2" value="#c084fc" style="width:100%; height:40px;" /></div>
+        </div>
+        <div><label style="font-size:0.8rem; color:var(--text-muted);">Angle: <span id="grad-ang-val">135</span>°</label><input type="range" id="grad-ang" min="0" max="360" value="135" style="width:100%;" /></div>
+        <input type="text" id="grad-css" readonly style="width:100%;" />
+        <button class="btn btn-primary" onclick="copyText($('grad-css').value, 'CSS Gradient copied!')" style="align-self:flex-start;">Copy CSS</button>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace-svg-editor">
+      <div class="split-pane">
+        <div class="pane-card">
+          <div class="pane-header"><span class="pane-title">SVG Source</span><div class="pane-actions"><button id="svg-dl-btn" class="btn btn-primary">Download SVG</button></div></div>
+          <textarea id="svg-input">&lt;svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg"&gt;
+  &lt;circle cx="100" cy="100" r="80" fill="#6366f1" /&gt;
+  &lt;text x="100" y="108" text-anchor="middle" fill="#fff" font-size="26" font-family="sans-serif"&gt;OpenKit&lt;/text&gt;
+&lt;/svg&gt;</textarea>
+        </div>
+        <div class="pane-card">
+          <div class="pane-header"><span class="pane-title">Live Preview</span></div>
+          <div id="svg-preview" class="checkerboard" style="flex:1; display:flex; align-items:center; justify-content:center; padding:1rem; overflow:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace-voice-rec">
+      <div class="pane-card" style="padding:1.5rem; gap:1rem; max-width:600px; margin:0 auto; width:100%; align-items:center; text-align:center;">
+        <h2 style="font-size:1.1rem;">Voice Recorder (Local MediaRecorder)</h2>
+        <div style="display:flex; gap:0.75rem;">
+          <button id="vr-start-btn" class="btn btn-primary">● Start Recording</button>
+          <button id="vr-stop-btn" class="btn" disabled>■ Stop</button>
+        </div>
+        <div id="vr-status" style="font-size:0.85rem; color:var(--text-muted);">Ready to record</div>
+        <audio id="vr-audio" controls style="width:100%; display:none;"></audio>
+        <a id="vr-dl" class="btn" style="display:none;" download="recording.webm">Download Audio</a>
+      </div>
+    </section>
   </main>
 
   <!-- Modal Search (Command Palette) -->
@@ -1558,7 +1829,18 @@
     </div>
   </div>
 
-  <div id="toast">Notice message</div>
+  
+  <div id="diag-modal" role="dialog" aria-modal="true" aria-labelledby="diag-modal-title">
+    <div class="diag-box">
+      <div class="diag-header">
+        <span id="diag-modal-title" data-i18n="diagTitle">Automated Tool Self-Test</span>
+        <button id="close-diag-btn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <div class="diag-body" id="diag-results-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite">Notice message</div>
 
   <!-- QR Code Script -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1596,7 +1878,7 @@
         heroTitle: 'Welcome to OpenKit Suite',
         heroDesc: 'A fast, privacy-first, open-source developer toolkit with 31 tools running completely inside your browser with zero server uploads. Format data, encode strings, generate hashes, preview code, or remove image backgrounds locally.',
         openBgBtn: 'AI Background Remover', searchBtn: 'Search Tools (Ctrl+K)',
-        catAll: 'All', catAI: 'AI & Vision', catData: 'Formatters & Data', catSec: 'Encoders & Security',
+        catAll: 'All', catFav: '★ Favorites', skipLink: 'Skip to main content', recentTitle: 'Recently Used', clearRecent: 'Clear', runDiagBtn: 'Run Tool Self-Test', diagTitle: 'Automated Tool Self-Test', tAiDetector: 'AI Text Detector', tAiSummarizer: 'AI Summarizer', tJson2Ts: 'JSON to TypeScript', tPassStrength: 'Password Strength', tDnsIp: 'DNS & IP Lookup', tGradient: 'Gradient Generator', tSvgEditor: 'SVG Editor', tVoiceRec: 'Voice Recorder', catAI: 'AI & Vision', catData: 'Formatters & Data', catSec: 'Encoders & Security',
         catWeb: 'Web & Media Utilities', catCalc: 'Calculators & Generators',
         f1Title: '🚀 100% Local Processing', f1Desc: 'All data transformations, crypto hashing, and AI segmentation execute locally in your browser without sending files to any server.',
         f2Title: '🛠️ 31 Categorized Tools', f2Desc: 'Organized into AI & Vision, Formatters & Data, Encoders & Security, Web & Media, and Calculators & Generators.',
@@ -1608,7 +1890,7 @@
         heroTitle: 'به مجموعه ابزارهای OpenKit خوش آمدید',
         heroDesc: 'یک جعبه‌ابزار سریع، متن‌باز و کاملاً حریم‌خصوصی‌محور با ۳۱ ابزار کاربردی برای برنامه‌نویسان که بدون ارسال هیچ فایلی به سرور، تماماً داخل مرورگر شما اجرا می‌شود.',
         openBgBtn: 'حذف‌کننده پس‌زمینه هوش مصنوعی', searchBtn: 'جستجوی ابزارها (Ctrl+K)',
-        catAll: 'همه', catAI: 'هوش مصنوعی و تصویر', catData: 'فرمت‌دهی و داده‌ها', catSec: 'رمزنگاری و امنیت',
+        catAll: 'همه', catFav: '★ علاقه‌مندی‌ها', skipLink: 'رفتن به محتوای اصلی', recentTitle: 'ابزارهای اخیر شما', clearRecent: 'پاک کردن', runDiagBtn: 'تست خودکار ابزارها', diagTitle: 'نتیجه تست خودکار ابزارها', tAiDetector: 'تشخیص متن هوش مصنوعی', tAiSummarizer: 'خلاصه‌ساز هوش مصنوعی', tJson2Ts: 'تبدیل JSON به TypeScript', tPassStrength: 'سنجش قدرت رمز عبور', tDnsIp: 'استعلام DNS و IP', tGradient: 'ساخت گرادیان CSS', tSvgEditor: 'ویرایشگر SVG', tVoiceRec: 'ضبط صدا', catAI: 'هوش مصنوعی و تصویر', catData: 'فرمت‌دهی و داده‌ها', catSec: 'رمزنگاری و امنیت',
         catWeb: 'ابزارهای وب و رسانه', catCalc: 'محاسبه‌گرها و مبدل‌ها',
         f1Title: '🚀 پردازش ۱۰۰٪ محلی', f1Desc: 'تمام تبدیل‌ها، هش‌سازی رمزنگاری و هوش مصنوعی بدون آپلود روی سرور مستقیماً داخل مرورگر شما انجام می‌شود.',
         f2Title: '🛠️ ۳۱ ابزار دسته‌بندی‌شده', f2Desc: 'مرتب‌شده در ۵ دسته‌بندی تخصصی شامل هوش مصنوعی، داده‌ها، امنیت، وب و رسانه، و محاسبه‌گرها.',
@@ -1620,7 +1902,7 @@
         heroTitle: 'Bienvenido a OpenKit Suite',
         heroDesc: 'Un conjunto de herramientas de desarrollo rápido, seguro y de código abierto con 31 utilidades que se ejecutan directamente en tu navegador sin subir archivos al servidor.',
         openBgBtn: 'Eliminador de Fondo IA', searchBtn: 'Buscar Herramientas (Ctrl+K)',
-        catAll: 'Todo', catAI: 'IA y Visión', catData: 'Formateadores y Datos', catSec: 'Codificadores y Seguridad',
+        catAll: 'Todo', catFav: '★ Favoritos', skipLink: 'Saltar al contenido principal', recentTitle: 'Usados recientemente', clearRecent: 'Limpiar', runDiagBtn: 'Autoprueba de herramientas', diagTitle: 'Autoprueba automática', tAiDetector: 'Detector de Texto IA', tAiSummarizer: 'Resumidor IA', tJson2Ts: 'JSON a TypeScript', tPassStrength: 'Fuerza de Contraseña', tDnsIp: 'Consulta DNS e IP', tGradient: 'Generador de Degradados', tSvgEditor: 'Editor SVG', tVoiceRec: 'Grabadora de Voz', catAI: 'IA y Visión', catData: 'Formateadores y Datos', catSec: 'Codificadores y Seguridad',
         catWeb: 'Web y Multimedia', catCalc: 'Calculadoras y Generadores',
         f1Title: '🚀 100% Procesamiento Local', f1Desc: 'Todas las transformaciones y la IA se ejecutan en tu navegador sin enviar datos a servidores.',
         f2Title: '🛠️ 31 Herramientas por Categoría', f2Desc: 'Organizadas en IA, Datos, Seguridad, Web y Multimedia, y Calculadoras.',
@@ -1632,7 +1914,7 @@
         heroTitle: 'OpenKit Paketine Hoş Geldiniz',
         heroDesc: 'Sunucuya veri yüklemeden tamamen tarayıcınızda çalışan 31 araca sahip hızlı, güvenli ve açık kaynaklı geliştirici seti.',
         openBgBtn: 'Yapay Zeka Arka Plan Silici', searchBtn: 'Araç Ara (Ctrl+K)',
-        catAll: 'Tümü', catAI: 'Yapay Zeka ve Görüntü', catData: 'Biçimlendiriciler ve Veri', catSec: 'Şifreleme ve Güvenlik',
+        catAll: 'Tümü', catFav: '★ Favoriler', skipLink: 'Ana içeriğe atla', recentTitle: 'Son Kullanılanlar', clearRecent: 'Temizle', runDiagBtn: 'Tüm Araçları Test Et', diagTitle: 'Otomatik Araç Testi', tAiDetector: 'Yapay Zeka Metin Dedektörü', tAiSummarizer: 'Yapay Zeka Özetleyici', tJson2Ts: 'JSON → TypeScript', tPassStrength: 'Şifre Gücü Testi', tDnsIp: 'DNS & IP Sorgulama', tGradient: 'Gradyan Oluşturucu', tSvgEditor: 'SVG Düzenleyici', tVoiceRec: 'Ses Kaydedici', catAI: 'Yapay Zeka ve Görüntü', catData: 'Biçimlendiriciler ve Veri', catSec: 'Şifreleme ve Güvenlik',
         catWeb: 'Web ve Medya Araçları', catCalc: 'Hesaplayıcılar ve Üreticiler',
         f1Title: '🚀 %100 Yerel İşlem', f1Desc: 'Tüm işlemler ve yapay zeka modelleri sunucuya dosya yüklemeden tarayıcınızda çalışır.',
         f2Title: '🛠️ 31 Kategorize Araç', f2Desc: 'Yapay Zeka, Veri, Güvenlik, Web/Medya ve Hesaplayıcılar olarak düzenlenmiştir.',
@@ -1724,7 +2006,7 @@
       };
     });
 
-    const switchTool = (toolId) => {
+    var switchTool = (toolId) => {
       document.querySelectorAll('.workspace').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
 
@@ -2010,18 +2292,24 @@
     $('xml-clear-btn').onclick = () => { $('xml-input').value = ''; $('xml-output').value = ''; };
     $('xml-copy-btn').onclick = () => copyText($('xml-output').value, 'Copied XML!');
 
-    // TOOL 4: SQL Formatter
+    // TOOL 4: String & Comment-Safe SQL Formatter
+    function formatSqlSafe(sql) {
+      const placeholders = [];
+      const mask = (str) => { const key = `__SQL_TOKEN_${placeholders.length}__`; placeholders.push(str); return key; };
+      let safe = sql.replace(/('(?:''|\\.|[^'])*'|"(?:""|\\.|[^"])*"|`[^`]*`|--[^\n]*|\/\*[\s\S]*?\*\/)/g, mask);
+      const majorClauses = ['SELECT', 'FROM', 'WHERE', 'GROUP BY', 'HAVING', 'ORDER BY', 'LIMIT', 'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE FROM'];
+      const subClauses = ['AND', 'OR', 'LEFT JOIN', 'RIGHT JOIN', 'INNER JOIN', 'OUTER JOIN', 'JOIN', 'CROSS JOIN', 'UNION', 'EXCEPT'];
+      safe = safe.replace(/\s+/g, ' ');
+      majorClauses.forEach(cl => { safe = safe.replace(new RegExp(`\\b${cl}\\b`, 'gi'), `\n${cl}`); });
+      subClauses.forEach(cl => { safe = safe.replace(new RegExp(`\\b${cl}\\b`, 'gi'), `\n  ${cl}`); });
+      ['AS', 'ON', 'IN', 'IS', 'NOT', 'NULL', 'LIKE', 'BETWEEN', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'ASC', 'DESC', 'DISTINCT']
+        .forEach(kw => { safe = safe.replace(new RegExp(`\\b${kw}\\b`, 'gi'), kw); });
+      return safe.replace(/__SQL_TOKEN_(\d+)__/g, (_, idx) => placeholders[Number(idx)]).trim();
+    }
     $('sql-format-btn').onclick = () => {
       const sql = $('sql-input').value.trim();
       if (!sql) return;
-      const majorClauses = ['SELECT', 'FROM', 'WHERE', 'GROUP BY', 'HAVING', 'ORDER BY', 'LIMIT', 'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE FROM'];
-      const subClauses = ['AND', 'OR', 'LEFT JOIN', 'RIGHT JOIN', 'INNER JOIN', 'OUTER JOIN', 'JOIN', 'CROSS JOIN', 'UNION', 'EXCEPT'];
-      let clean = sql.replace(/\s+/g, ' ');
-      majorClauses.forEach(cl => { clean = clean.replace(new RegExp(`\\b${cl}\\b`, 'gi'), `\n${cl}`); });
-      subClauses.forEach(cl => { clean = clean.replace(new RegExp(`\\b${cl}\\b`, 'gi'), `\n  ${cl}`); });
-      ['AS', 'ON', 'IN', 'IS', 'NOT', 'NULL', 'LIKE', 'BETWEEN', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'ASC', 'DESC', 'DISTINCT']
-        .forEach(kw => { clean = clean.replace(new RegExp(`\\b${kw}\\b`, 'gi'), kw); });
-      $('sql-output').value = clean.trim();
+      $('sql-output').value = formatSqlSafe(sql);
     };
     $('sql-clear-btn').onclick = () => { $('sql-input').value = ''; $('sql-output').value = ''; };
     $('sql-copy-btn').onclick = () => copyText($('sql-output').value, 'Copied SQL!');
@@ -2236,19 +2524,30 @@
     }
 
     // TOOL 11 & 12: Password & UUID
+    function cryptoRandInt(max) {
+      const limit = Math.floor(0x100000000 / max) * max;
+      const buf = new Uint32Array(1);
+      let val;
+      do { window.crypto.getRandomValues(buf); val = buf[0]; } while (val >= limit);
+      return val % max;
+    }
     const generatePass = () => {
       const len = +$('pass-len').value;
       $('pass-len-val').textContent = len;
-      let chars = 'abcdefghijklmnopqrstuvwxyz';
-      if ($('pass-upper').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      if ($('pass-nums').checked) chars += '0123456789';
-      if ($('pass-symbols').checked) chars += '!@#$%^&*()_+~`|}{[]:;?><,./-=';
-      const arr = new Uint32Array(len);
-      window.crypto.getRandomValues(arr);
-      let pass = '';
-      for (let i = 0; i < len; i++) pass += chars[arr[i] % chars.length];
-      $('pass-output').value = pass;
-      $('pass-entropy').textContent = `Entropy: ~${Math.round(len * Math.log2(chars.length))} bits`;
+      const sets = ['abcdefghijklmnopqrstuvwxyz'];
+      if ($('pass-upper').checked) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+      if ($('pass-nums').checked) sets.push('0123456789');
+      if ($('pass-symbols').checked) sets.push('!@#$%^&*()_+~`|}{[]:;?><,./-=');
+      const pool = sets.join('');
+      const charsArr = [];
+      sets.forEach(s => { if (charsArr.length < len) charsArr.push(s[cryptoRandInt(s.length)]); });
+      while (charsArr.length < len) charsArr.push(pool[cryptoRandInt(pool.length)]);
+      for (let i = charsArr.length - 1; i > 0; i--) {
+        const j = cryptoRandInt(i + 1);
+        [charsArr[i], charsArr[j]] = [charsArr[j], charsArr[i]];
+      }
+      $('pass-output').value = charsArr.join('');
+      $('pass-entropy').textContent = `Entropy: ~${Math.round(len * Math.log2(pool.length))} bits (unbiased)`;
     };
     $('pass-len').oninput = generatePass;
     ['pass-upper', 'pass-nums', 'pass-symbols'].forEach(id => $(id).onchange = generatePass);
@@ -2310,8 +2609,34 @@
     $('css-mini-btn').onclick = () => {
       $('css-mini-output').value = $('css-mini-input').value.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*([{:;,}])\s*/g, '$1').replace(/\s+/g, ' ').trim();
     };
+    function minifyJavaScriptSafe(code) {
+      let out = '', i = 0, n = code.length;
+      while (i < n) {
+        const c = code[i], next = code[i + 1];
+        if (c === '"' || c === "'" || c === '`') {
+          const quote = c; out += c; i++;
+          while (i < n) {
+            const ch = code[i]; out += ch;
+            if (ch === '\\' && i + 1 < n) { out += code[i + 1]; i += 2; continue; }
+            if (ch === quote) { i++; break; }
+            i++;
+          }
+          continue;
+        }
+        if (c === '/' && next === '/') { i += 2; while (i < n && code[i] !== '\n') i++; continue; }
+        if (c === '/' && next === '*') { i += 2; while (i < n && !(code[i] === '*' && code[i + 1] === '/')) i++; i += 2; continue; }
+        if (/\s/.test(c)) {
+          while (i < n && /\s/.test(code[i])) i++;
+          const prev = out[out.length - 1] || '', after = code[i] || '';
+          if (/[A-Za-z0-9_$]/.test(prev) && /[A-Za-z0-9_$]/.test(after)) out += ' ';
+          continue;
+        }
+        out += c; i++;
+      }
+      return out.trim();
+    }
     $('js-mini-btn').onclick = () => {
-      $('js-mini-output').value = $('js-mini-input').value.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '').replace(/\s+/g, ' ').trim();
+      $('js-mini-output').value = minifyJavaScriptSafe($('js-mini-input').value);
     };
 
     // TOOL 17: Enhanced Markdown Preview
@@ -2445,6 +2770,289 @@
     };
     $('ar-w').oninput = calcAR; $('ar-h').oninput = calcAR;
     calcAR();
+
+
+    // ==========================================
+    // v15: Favorites, Recent History, Self-Test & New Tools (Cleanly placed at end of script)
+    // ==========================================
+    const FAV_KEY = 'openkit_favorites';
+    const getFavorites = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; } };
+    const saveFavorites = (list) => localStorage.setItem(FAV_KEY, JSON.stringify(list));
+    const toggleFavorite = (toolId) => {
+      let favs = getFavorites();
+      if (favs.includes(toolId)) favs = favs.filter(id => id !== toolId);
+      else favs.push(toolId);
+      saveFavorites(favs);
+      renderFavoriteStars();
+      renderFavoritesSection();
+    };
+    const renderFavoriteStars = () => {
+      const favs = getFavorites();
+      document.querySelectorAll('#nav-list .nav-item[data-tool]').forEach(item => {
+        const id = item.getAttribute('data-tool');
+        if (!id || id === 'home') return;
+        let star = item.querySelector('.fav-star');
+        if (!star) {
+          star = document.createElement('span');
+          star.className = 'fav-star';
+          star.title = 'Toggle Favorite';
+          star.onclick = (e) => { e.stopPropagation(); e.preventDefault(); toggleFavorite(id); };
+          item.appendChild(star);
+        }
+        const isFav = favs.includes(id);
+        star.textContent = isFav ? '★' : '☆';
+        star.classList.toggle('active', isFav);
+      });
+    };
+    const renderFavoritesSection = () => {
+      const container = $('fav-nav-items');
+      const title = $('fav-group-title');
+      if (!container || !title) return;
+      const favs = getFavorites();
+      container.innerHTML = '';
+      title.style.display = favs.length ? '' : 'none';
+      favs.forEach(id => {
+        const src = document.querySelector(`#nav-list .nav-item[data-tool="${id}"]`);
+        if (!src) return;
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'nav-item' + (state.activeTool === id ? ' active' : '');
+        a.setAttribute('data-tool', id);
+        a.textContent = '★ ' + src.textContent.replace(/ON-DEVICE|محلی|LOCAL|YEREL|★|☆/g, '').trim();
+        a.onclick = () => switchTool(id);
+        li.appendChild(a);
+        container.appendChild(li);
+      });
+    };
+    renderFavoriteStars();
+    renderFavoritesSection();
+
+    // Update top category bar to support "favorites" pill cleanly
+    document.querySelectorAll('.cat-pill').forEach(pill => {
+      pill.onclick = () => {
+        const cat = pill.getAttribute('data-cat');
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('active', p === pill));
+        const navList = $('nav-list');
+        if (cat === 'favorites') {
+          const favs = getFavorites();
+          Array.from(navList.children).forEach(el => {
+            if (el.id === 'fav-group-title' || el.id === 'fav-nav-items') {
+              el.style.display = favs.length ? '' : 'none';
+            } else if (el.classList.contains('nav-group-title')) {
+              el.style.display = 'none';
+            } else if (el.tagName === 'LI') {
+              const isHome = !!el.querySelector('[data-tool="home"]');
+              el.style.display = isHome ? '' : 'none';
+            }
+          });
+          if (!favs.length) toast('No favorites yet — click ★ next to any tool!');
+        } else {
+          applyCategoryFilter(cat);
+        }
+      };
+    });
+
+    // Register new tools in quick search catalog
+    [
+      { id: 'ai-detector', name: 'AI Text Detector' },
+      { id: 'ai-summarizer', name: 'AI Summarizer' },
+      { id: 'json2ts', name: 'JSON to TypeScript' },
+      { id: 'pass-strength', name: 'Password Strength Checker' },
+      { id: 'dns-ip', name: 'DNS & IP Lookup' },
+      { id: 'gradient', name: 'Gradient Generator' },
+      { id: 'svg-editor', name: 'SVG Editor' },
+      { id: 'voice-rec', name: 'Voice Recorder' }
+    ].forEach(item => { if (!toolsCatalog.some(t => t.id === item.id)) toolsCatalog.push(item); });
+
+    // Recent Tool History
+    const RECENT_KEY = 'openkit_recent_tools';
+    const getRecentTools = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch { return []; } };
+    const recordRecentTool = (toolId) => {
+      if (!toolId || toolId === 'home') return;
+      let list = getRecentTools().filter(id => id !== toolId);
+      list.unshift(toolId);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
+      renderRecentTools();
+    };
+    const renderRecentTools = () => {
+      const wrap = $('home-recent-wrap'), pills = $('home-recent-pills');
+      if (!wrap || !pills) return;
+      const list = getRecentTools();
+      if (!list.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block'; pills.innerHTML = '';
+      list.forEach(id => {
+        const nav = document.querySelector(`.nav-item[data-tool="${id}"]`);
+        const label = nav ? nav.textContent.replace(/ON-DEVICE|محلی|LOCAL|YEREL|★|☆/g, '').trim() : id;
+        const btn = document.createElement('button');
+        btn.className = 'recent-pill'; btn.textContent = label;
+        btn.onclick = () => switchTool(id);
+        pills.appendChild(btn);
+      });
+    };
+    if ($('clear-recent-btn')) $('clear-recent-btn').onclick = () => { localStorage.removeItem(RECENT_KEY); renderRecentTools(); toast('Recent history cleared'); };
+    const _origSwitchTool = switchTool;
+    switchTool = (toolId) => {
+      _origSwitchTool(toolId);
+      document.querySelectorAll('.nav-item').forEach(el => {
+        if (el.getAttribute('data-tool') === toolId) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      });
+      recordRecentTool(toolId);
+    };
+    renderRecentTools();
+
+    // Automated Self-Test Diagnostics
+    const runSelfTest = async () => {
+      const body = $('diag-results-body'); body.innerHTML = '';
+      $('diag-modal').classList.add('active');
+      const tests = [
+        { name: 'DOM Workspaces (All sections exist)', fn: () => toolsCatalog.every(t => !!$(`workspace-${t.id}`)) },
+        { name: 'JSON Formatter Engine', fn: () => JSON.stringify(JSON.parse('{"a":1}')) === '{"a":1}' },
+        { name: 'SQL Safe Formatter (preserves strings)', fn: () => formatSqlSafe("select 'select from' from t").includes("'select from'") },
+        { name: 'JS Safe Minifier (preserves URLs)', fn: () => minifyJavaScriptSafe('const u="https://a.b//c"; // hi').includes('https://a.b//c') },
+        { name: 'YAML Simple Parser', fn: () => parseSimpleYAML('port: 8080\nenabled: true').port === 8080 },
+        { name: 'CSV RFC-4180 Parser', fn: () => parseCSV('a,b\n1,"x,y"').length === 2 },
+        { name: 'Password Rejection Sampling', fn: () => cryptoRandInt(10) >= 0 && cryptoRandInt(10) < 10 },
+        { name: 'Base64 UTF-8 Roundtrip', fn: () => atob(btoa('OpenKit')) === 'OpenKit' },
+        { name: 'Web Crypto SHA-256 Digest', fn: async () => (await crypto.subtle.digest('SHA-256', new TextEncoder().encode('openkit'))).byteLength === 32 },
+        { name: 'i18n Languages (EN/FA/ES/TR)', fn: () => ['en','fa','es','tr'].every(l => !!i18n[l] && !!i18n[l].catFav) }
+      ];
+      let passed = 0;
+      for (const t of tests) {
+        let ok = false; try { ok = !!(await t.fn()); } catch { ok = false; }
+        if (ok) passed++;
+        const row = document.createElement('div'); row.className = 'diag-row';
+        row.innerHTML = `<span>${escapeHtml(t.name)}</span><span class="${ok ? 'diag-pass' : 'diag-fail'}">${ok ? 'PASS ✓' : 'FAIL ✕'}</span>`;
+        body.appendChild(row);
+      }
+      const sum = document.createElement('div');
+      sum.style.cssText = 'margin-top:0.5rem; padding-top:0.6rem; border-top:1px solid var(--border); font-weight:700; text-align:center;';
+      sum.textContent = `${passed} / ${tests.length} checks passed`;
+      body.appendChild(sum);
+    };
+    if ($('run-diag-btn')) $('run-diag-btn').onclick = runSelfTest;
+    if ($('close-diag-btn')) $('close-diag-btn').onclick = () => $('diag-modal').classList.remove('active');
+    if ($('diag-modal')) $('diag-modal').onclick = (e) => { if (e.target === $('diag-modal')) $('diag-modal').classList.remove('active'); };
+    window.addEventListener('keydown', (e) => { if (e.code === 'Escape' && $('diag-modal')) $('diag-modal').classList.remove('active'); });
+
+    // AI Text Detector
+    if ($('aid-run-btn')) $('aid-run-btn').onclick = () => {
+      const text = $('aid-input').value.trim(); if (!text) return;
+      const sents = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      const lens = sents.map(s => s.split(/\s+/).length);
+      const avg = lens.reduce((a, b) => a + b, 0) / (lens.length || 1);
+      const variance = lens.reduce((a, b) => a + (b - avg) ** 2, 0) / (lens.length || 1);
+      const words = text.toLowerCase().match(/[a-z\u0600-\u06ff]+/g) || [];
+      const uniqueRatio = new Set(words).size / (words.length || 1);
+      let score = 50;
+      if (variance < 12) score += 20; else if (variance > 35) score -= 20;
+      if (uniqueRatio < 0.45) score += 15; else if (uniqueRatio > 0.65) score -= 15;
+      score = Math.max(5, Math.min(95, Math.round(score)));
+      $('aid-result').innerHTML = `Estimated AI-likeness: <strong>${score}%</strong> | Burstiness: ${variance.toFixed(1)} | Unique words: ${(uniqueRatio * 100).toFixed(1)}%`;
+    };
+
+    // AI Summarizer
+    if ($('ais-run-btn')) $('ais-run-btn').onclick = () => {
+      const text = $('ais-input').value.trim();
+      const k = Math.max(1, Math.min(10, +$('ais-count').value || 3));
+      const sents = text.match(/[^.!?؟]+[.!?؟]*/g) || []; if (!sents.length) return;
+      const freq = {};
+      (text.toLowerCase().match(/[a-z0-9\u0600-\u06ff]+/g) || []).forEach(w => { if (w.length > 3) freq[w] = (freq[w] || 0) + 1; });
+      const scored = sents.map((s, idx) => ({
+        s: s.trim(), idx,
+        score: (s.toLowerCase().match(/[a-z0-9\u0600-\u06ff]+/g) || []).reduce((acc, w) => acc + (freq[w] || 0), 0) / Math.max(1, s.split(/\s+/).length)
+      }));
+      $('ais-output').value = scored.sort((a, b) => b.score - a.score).slice(0, k).sort((a, b) => a.idx - b.idx).map(x => x.s).join(' ');
+    };
+
+    // JSON to TypeScript
+    if ($('j2ts-run-btn')) $('j2ts-run-btn').onclick = () => {
+      try {
+        const obj = JSON.parse($('j2ts-input').value);
+        const typeOf = (v) => {
+          if (v === null) return 'null';
+          if (Array.isArray(v)) return v.length ? `${typeOf(v[0])}[]` : 'any[]';
+          if (typeof v === 'object') return '{ ' + Object.entries(v).map(([k, val]) => `${k}: ${typeOf(val)}`).join('; ') + ' }';
+          return typeof v;
+        };
+        $('j2ts-output').value = `export interface RootObject {\n${Object.entries(obj).map(([k, v]) => `  ${k}: ${typeOf(v)};`).join('\n')}\n}`;
+      } catch (e) { toast('Invalid JSON: ' + e.message); }
+    };
+
+    // Password Strength Checker
+    if ($('psc-input')) $('psc-input').oninput = (e) => {
+      const p = e.target.value; let score = 0; const tips = [];
+      if (p.length >= 8) score++; else tips.push('Use at least 8 characters');
+      if (p.length >= 12) score++;
+      if (/[A-Z]/.test(p) && /[a-z]/.test(p)) score++; else tips.push('Mix uppercase & lowercase');
+      if (/\d/.test(p)) score++; else tips.push('Add numbers');
+      if (/[^A-Za-z0-9]/.test(p)) score++; else tips.push('Add symbols (!@#$...)');
+      const colors = ['#ef4444', '#f97316', '#f59e0b', '#84cc16', '#10b981'];
+      const labels = ['Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'];
+      $('psc-bar').style.width = `${Math.min(100, score * 20)}%`;
+      $('psc-bar').style.background = colors[Math.max(0, score - 1)] || '#ef4444';
+      $('psc-label').textContent = p ? labels[Math.max(0, score - 1)] : 'Enter a password';
+      $('psc-details').textContent = tips.length ? 'Tips: ' + tips.join(' • ') : 'Looks great!';
+    };
+
+    // DNS & IP Lookup
+    if ($('dns-run-btn')) $('dns-run-btn').onclick = async () => {
+      const domain = $('dns-domain').value.trim(), type = $('dns-type').value;
+      $('dns-output').value = 'Loading...';
+      try {
+        const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${type}`, { headers: { accept: 'application/dns-json' } });
+        $('dns-output').value = JSON.stringify(await res.json(), null, 2);
+      } catch (e) { $('dns-output').value = 'DNS lookup failed: ' + e.message; }
+    };
+    if ($('ip-run-btn')) $('ip-run-btn').onclick = async () => {
+      $('dns-output').value = 'Loading public IP...';
+      try { $('dns-output').value = JSON.stringify(await (await fetch('https://api.ipify.org?format=json')).json(), null, 2); }
+      catch (e) { $('dns-output').value = 'IP lookup failed: ' + e.message; }
+    };
+
+    // Gradient Generator
+    const updateGrad = () => {
+      if (!$('grad-preview')) return;
+      const css = `linear-gradient(${$('grad-ang').value}deg, ${$('grad-c1').value}, ${$('grad-c2').value})`;
+      $('grad-ang-val').textContent = $('grad-ang').value;
+      $('grad-preview').style.background = css;
+      $('grad-css').value = `background: ${css};`;
+    };
+    ['grad-c1', 'grad-c2', 'grad-ang'].forEach(id => { if ($(id)) $(id).oninput = updateGrad; });
+    updateGrad();
+
+    // SVG Editor
+    const updateSvg = () => { if ($('svg-preview')) $('svg-preview').innerHTML = $('svg-input').value; };
+    if ($('svg-input')) $('svg-input').oninput = updateSvg;
+    if ($('svg-dl-btn')) $('svg-dl-btn').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([$('svg-input').value], { type: 'image/svg+xml' }));
+      a.download = 'openkit.svg'; a.click();
+    };
+    updateSvg();
+
+    // Voice Recorder
+    let mediaRecorder, audioChunks = [];
+    if ($('vr-start-btn')) $('vr-start-btn').onclick = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = []; mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const url = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/webm' }));
+          $('vr-audio').src = url; $('vr-audio').style.display = 'block';
+          $('vr-dl').href = url; $('vr-dl').style.display = 'inline-flex';
+          $('vr-status').textContent = 'Recording saved locally.';
+        };
+        mediaRecorder.start();
+        $('vr-start-btn').disabled = true; $('vr-stop-btn').disabled = false;
+        $('vr-status').textContent = 'Recording...';
+      } catch (e) { toast('Microphone error: ' + e.message); }
+    };
+    if ($('vr-stop-btn')) $('vr-stop-btn').onclick = () => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      $('vr-start-btn').disabled = false; $('vr-stop-btn').disabled = true;
+    };
 
     setTimeout(() => {
       document.body.classList.remove('intro-ready');

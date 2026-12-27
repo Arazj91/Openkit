@@ -997,6 +997,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m15 4 4 4L8 19l-4 1 1-4L15 4z"/><circle cx="18" cy="18" r="3"/></svg>
         <span data-i18n="tBgRemover">AI Background Remover</span> <span class="badge" data-i18n="bOnDevice">ON-DEVICE</span>
       </a></li>
+      <li><a class="nav-item" data-tool="ai-detector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 6l-.7 3H9l-.7-3A7 7 0 0 1 12 2z"/><line x1="9" y1="21" x2="15" y2="21"/></svg>
+        <span>AI Text Detector</span>
+      </a></li>
+      <li><a class="nav-item" data-tool="ai-summarizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/></svg>
+        <span>AI Summarizer</span>
+      </a></li>
 
       <div class="nav-group-title" data-i18n="catData">Formatters & Data</div>
       <li><a class="nav-item" data-tool="json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2m8-18h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg><span data-i18n="tJson">JSON Formatter</span></a></li>
@@ -2669,14 +2677,35 @@
 
     // TOOL 19: Regex Tester
     const runRegex = () => {
+      const out = $('regex-output');
       try {
         const pat = $('regex-pattern').value, flags = $('regex-flags').value, text = $('regex-text').value;
-        if (!pat) return;
-        const matches = [...text.matchAll(new RegExp(pat, flags))];
-        const out = $('regex-output');
-        out.innerHTML = `Found ${matches.length} matches:<br><br>`;
-        matches.forEach((m, idx) => { out.innerHTML += `Match #${idx + 1}: <b>${escapeHtml(m[0])}</b> (index: ${m.index})<br>`; });
-      } catch (e) { $('regex-output').textContent = e.message; }
+        if (!pat) { out.textContent = ''; return; }
+        const re = new RegExp(pat, flags);
+        const matches = re.global ? [...text.matchAll(re)] : (re.exec(text) ? [re.exec(text)] : []);
+        const frag = document.createDocumentFragment();
+        const header = document.createElement('div');
+        header.textContent = `Found ${matches.length} match${matches.length === 1 ? '' : 'es'}:`;
+        header.style.marginBottom = '0.5rem';
+        frag.appendChild(header);
+        const maxDisplay = 500;
+        matches.slice(0, maxDisplay).forEach((m, idx) => {
+          const line = document.createElement('div');
+          line.append(`Match #${idx + 1}: `);
+          const b = document.createElement('b');
+          b.textContent = m[0];
+          line.append(b, ` (index: ${m.index})`);
+          frag.appendChild(line);
+        });
+        if (matches.length > maxDisplay) {
+          const note = document.createElement('div');
+          note.textContent = `...and ${matches.length - maxDisplay} more matches (truncated for performance).`;
+          note.style.marginTop = '0.5rem';
+          frag.appendChild(note);
+        }
+        out.textContent = '';
+        out.appendChild(frag);
+      } catch (e) { out.textContent = e.message; }
     };
     $('regex-pattern').oninput = runRegex; $('regex-flags').oninput = runRegex; $('regex-text').oninput = runRegex;
 
@@ -2938,7 +2967,7 @@
     // AI Text Detector
     if ($('aid-run-btn')) $('aid-run-btn').onclick = () => {
       const text = $('aid-input').value.trim(); if (!text) return;
-      const sents = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      const sents = text.split(/[.!?؟]+/).map(s => s.trim()).filter(Boolean);
       const lens = sents.map(s => s.split(/\s+/).length);
       const avg = lens.reduce((a, b) => a + b, 0) / (lens.length || 1);
       const variance = lens.reduce((a, b) => a + (b - avg) ** 2, 0) / (lens.length || 1);
@@ -2969,13 +2998,26 @@
     if ($('j2ts-run-btn')) $('j2ts-run-btn').onclick = () => {
       try {
         const obj = JSON.parse($('j2ts-input').value);
+        const formatKey = (k) => /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : JSON.stringify(k);
         const typeOf = (v) => {
           if (v === null) return 'null';
-          if (Array.isArray(v)) return v.length ? `${typeOf(v[0])}[]` : 'any[]';
-          if (typeof v === 'object') return '{ ' + Object.entries(v).map(([k, val]) => `${k}: ${typeOf(val)}`).join('; ') + ' }';
+          if (Array.isArray(v)) {
+            if (!v.length) return 'unknown[]';
+            const types = [...new Set(v.map(typeOf))];
+            return types.length === 1 ? `${types[0]}[]` : `(${types.join(' | ')})[]`;
+          }
+          if (typeof v === 'object') {
+            const entries = Object.entries(v);
+            if (!entries.length) return 'Record<string, unknown>';
+            return '{ ' + entries.map(([k, val]) => `${formatKey(k)}: ${typeOf(val)}`).join('; ') + ' }';
+          }
           return typeof v;
         };
-        $('j2ts-output').value = `export interface RootObject {\n${Object.entries(obj).map(([k, v]) => `  ${k}: ${typeOf(v)};`).join('\n')}\n}`;
+        if (obj !== null && typeof obj === 'object' && !Array.isArray(obj)) {
+          $('j2ts-output').value = `export interface RootObject {\n${Object.entries(obj).map(([k, v]) => `  ${formatKey(k)}: ${typeOf(v)};`).join('\n')}\n}`;
+        } else {
+          $('j2ts-output').value = `export type RootObject = ${typeOf(obj)};`;
+        }
       } catch (e) { toast('Invalid JSON: ' + e.message); }
     };
 
@@ -2998,16 +3040,21 @@
     // DNS & IP Lookup
     if ($('dns-run-btn')) $('dns-run-btn').onclick = async () => {
       const domain = $('dns-domain').value.trim(), type = $('dns-type').value;
+      if (!domain) { $('dns-output').value = 'Please enter a valid domain name.'; return; }
       $('dns-output').value = 'Loading...';
       try {
-        const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${type}`, { headers: { accept: 'application/dns-json' } });
+        const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${encodeURIComponent(type)}`, { headers: { accept: 'application/dns-json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         $('dns-output').value = JSON.stringify(await res.json(), null, 2);
       } catch (e) { $('dns-output').value = 'DNS lookup failed: ' + e.message; }
     };
     if ($('ip-run-btn')) $('ip-run-btn').onclick = async () => {
       $('dns-output').value = 'Loading public IP...';
-      try { $('dns-output').value = JSON.stringify(await (await fetch('https://api.ipify.org?format=json')).json(), null, 2); }
-      catch (e) { $('dns-output').value = 'IP lookup failed: ' + e.message; }
+      try {
+        const res = await fetch('https://api.ipify.org?format=json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        $('dns-output').value = JSON.stringify(await res.json(), null, 2);
+      } catch (e) { $('dns-output').value = 'IP lookup failed: ' + e.message; }
     };
 
     // Gradient Generator
@@ -3021,27 +3068,47 @@
     ['grad-c1', 'grad-c2', 'grad-ang'].forEach(id => { if ($(id)) $(id).oninput = updateGrad; });
     updateGrad();
 
-    // SVG Editor
-    const updateSvg = () => { if ($('svg-preview')) $('svg-preview').innerHTML = $('svg-input').value; };
+    // SVG Editor (safe Blob-URL <img> rendering prevents DOM XSS)
+    let svgPreviewUrl = null;
+    const updateSvg = () => {
+      const preview = $('svg-preview');
+      if (!preview) return;
+      if (svgPreviewUrl) { URL.revokeObjectURL(svgPreviewUrl); svgPreviewUrl = null; }
+      const raw = $('svg-input').value;
+      const blob = new Blob([raw], { type: 'image/svg+xml;charset=utf-8' });
+      svgPreviewUrl = URL.createObjectURL(blob);
+      const img = document.createElement('img');
+      img.alt = 'SVG preview';
+      img.style.maxWidth = '100%';
+      img.style.maxHeight = '100%';
+      img.src = svgPreviewUrl;
+      preview.textContent = '';
+      preview.appendChild(img);
+    };
     if ($('svg-input')) $('svg-input').oninput = updateSvg;
     if ($('svg-dl-btn')) $('svg-dl-btn').onclick = () => {
+      const url = URL.createObjectURL(new Blob([$('svg-input').value], { type: 'image/svg+xml;charset=utf-8' }));
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([$('svg-input').value], { type: 'image/svg+xml' }));
-      a.download = 'openkit.svg'; a.click();
+      a.href = url;
+      a.download = 'openkit.svg';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
     updateSvg();
 
     // Voice Recorder
-    let mediaRecorder, audioChunks = [];
+    let mediaRecorder, activeStream = null, vrAudioUrl = null, audioChunks = [];
     if ($('vr-start-btn')) $('vr-start-btn').onclick = async () => {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = []; mediaRecorder = new MediaRecorder(stream);
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = []; mediaRecorder = new MediaRecorder(activeStream);
         mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
         mediaRecorder.onstop = () => {
-          const url = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/webm' }));
-          $('vr-audio').src = url; $('vr-audio').style.display = 'block';
-          $('vr-dl').href = url; $('vr-dl').style.display = 'inline-flex';
+          if (activeStream) { activeStream.getTracks().forEach(t => t.stop()); activeStream = null; }
+          if (vrAudioUrl) URL.revokeObjectURL(vrAudioUrl);
+          vrAudioUrl = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/webm' }));
+          $('vr-audio').src = vrAudioUrl; $('vr-audio').style.display = 'block';
+          $('vr-dl').href = vrAudioUrl; $('vr-dl').style.display = 'inline-flex';
           $('vr-status').textContent = 'Recording saved locally.';
         };
         mediaRecorder.start();

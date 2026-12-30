@@ -4,823 +4,1521 @@
   <link rel="icon" type="image/webp" href="./logo my site.webp">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenKit — Professional Developer Suite & AI Tools</title>
-  <meta name="description" content="All-in-one privacy-first developer utility suite with on-device AI tools. Fast, secure, client-side, and open-source.">
+  <title>OpenKit — Developer Command Hub & 39 Local Tools</title>
+  <meta name="description" content="OpenKit is a fast, privacy-first developer workbench with 39 client-side tools including JSON formatter, AI background remover, JWT decoder, regex tester, and Web Crypto SHA hash generator.">
+  <meta property="og:url" content="https://arazj91.github.io/Openkit/">
+  <meta property="og:title" content="OpenKit — Developer Command Hub & 39 Local Tools">
 
-  <!-- Inter, Fira Code & Vazirmatn Fonts -->
+  <!-- JetBrains Mono, Fira Code, Inter & Vazirmatn (Full Persian Fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: 'Fira Code', monospace;
+      --font-sans: 'Inter', 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Vazirmatn', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-xs: 4px;
       --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 16px;
-      --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-md: 8px;
+      --radius-lg: 10px;
+
+      --sidebar-width: 264px;
+      --header-height: 48px;
+      --catbar-height: 42px;
+      --statusbar-height: 26px;
+
+      --transition: 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [dir="rtl"] {
-      --font-sans: 'Vazirmatn', 'Inter', sans-serif;
-    }
-
+    /* Default Dark Theme: Carbon / Terminal (Raycast + Linear + VS Code) */
     [data-theme="dark"] {
-      --bg-base: #0b0f19;
-      --bg-surface: #111827;
-      --bg-card: #1f2937;
-      --bg-input: #0f172a;
-      --border: #374151;
-      --border-focus: #6366f1;
-      --text-main: #f9fafb;
-      --text-muted: #9ca3af;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-rgb: 99, 102, 241;
-      --danger: #ef4444;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --bg: #09090B;
+      --bg-panel: #111114;
+      --bg-card: #18181B;
+      --bg-elevated: #202024;
+      --bg-input: #0D0D10;
+      --bg-hover: rgba(255, 255, 255, 0.045);
+
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --text: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --text-subtle: #71717A;
+
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(59, 130, 246, 0.36);
+
+      --terminal-green: #10B981;
+      --terminal-green-bright: #22C55E;
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+
+      --dot-color: rgba(255, 255, 255, 0.075);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --kbd-bg: #18181B;
+      --kbd-border: rgba(255, 255, 255, 0.14);
+      --checker-a: #141418;
+      --checker-b: #1c1c22;
     }
 
+    /* Clean High-Contrast Light Theme */
     [data-theme="light"] {
-      --bg-base: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-card: #f1f5f9;
-      --bg-input: #ffffff;
-      --border: #e2e8f0;
-      --border-focus: #4f46e5;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-rgb: 79, 70, 229;
-      --danger: #dc2626;
+      --bg: #F7F7F8;
+      --bg-panel: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F1F1F3;
+      --bg-input: #FAFAFB;
+      --bg-hover: rgba(9, 9, 11, 0.04);
+
+      --border: rgba(9, 9, 11, 0.09);
+      --border-strong: rgba(9, 9, 11, 0.18);
+
+      --text: #09090B;
+      --text-muted: #52525B;
+      --text-subtle: #71717A;
+
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-border: rgba(37, 99, 235, 0.30);
+
+      --terminal-green: #059669;
+      --terminal-green-bright: #10B981;
       --success: #059669;
-      --warning: #d97706;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --success-soft: rgba(5, 150, 105, 0.09);
+      --warning: #D97706;
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+
+      --dot-color: rgba(9, 9, 11, 0.09);
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+      --shadow-md: 0 16px 40px rgba(9, 9, 11, 0.12);
+      --kbd-bg: #F4F4F5;
+      --kbd-border: rgba(9, 9, 11, 0.16);
+      --checker-a: #f0f0f2;
+      --checker-b: #e4e4e7;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
       font-family: var(--font-sans);
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      display: flex;
-      height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow: hidden;
     }
 
-    /* App Shell */
-    #sidebar {
-      width: 295px;
-      background: var(--bg-surface);
-      border-right: 1px solid var(--border);
+    body {
       display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      transition: var(--transition);
-      z-index: 50;
-    }
-    [dir="rtl"] #sidebar {
-      border-right: none;
-      border-left: 1px solid var(--border);
+      width: 100%;
+      height: 100dvh;
+      font-size: 14px;
+      line-height: 1.5;
     }
 
+    /* Persian / RTL Typography & BiDi Isolation */
+    [dir="rtl"] body,
+    :lang(fa) body,
+    [dir="rtl"] {
+      font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+    }
+
+    [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3,
+    [dir="rtl"] .home-title, [dir="rtl"] .bento-title,
+    [dir="rtl"] .tool-title, [dir="rtl"] .nav-group-title,
+    [dir="rtl"] .pane-title, [dir="rtl"] .badge,
+    :lang(fa) h1, :lang(fa) h2, :lang(fa) h3 {
+      letter-spacing: 0 !important;
+      font-family: 'Vazirmatn', 'JetBrains Mono', system-ui, sans-serif;
+    }
+
+    [dir="rtl"] .kbd,
+    [dir="rtl"] .status-mono,
+    [dir="rtl"] .cmd-trigger-shortcut,
+    [dir="rtl"] .header-path,
+    [dir="rtl"] textarea,
+    [dir="rtl"] pre,
+    [dir="rtl"] code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-mono);
+    }
+
+    bdi, .bidi-ltr {
+      unicode-bidi: isolate;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      inset-inline-start: -9999px;
+      top: 0;
+      z-index: 9999;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 0 0 var(--radius-sm) 0;
+      text-decoration: none;
+    }
+    .skip-link:focus { inset-inline-start: 0; }
+
+    /* Focus Rings */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==============================
+       SIDEBAR (IDE Explorer)
+       ============================== */
     #sidebar-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 45;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 90;
     }
     #sidebar-overlay.active { display: block; }
 
+    #sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--bg-panel);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      z-index: 100;
+      user-select: none;
+    }
+
     .brand {
-      padding: 1.25rem 1.5rem;
+      height: var(--header-height);
+      padding-inline: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border);
-    }
-
-    .brand-logo {
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
       flex-shrink: 0;
-      display: block;
     }
 
     .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, #818cf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       cursor: pointer;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .local-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--terminal-green);
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      line-height: 1.4;
+      unicode-bidi: isolate;
+    }
+
+    .local-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terminal-green-bright);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+      flex-shrink: 0;
     }
 
     .nav-search-btn {
-      margin: 1rem 1.25rem 0.5rem;
-      padding: 0.6rem 0.85rem;
+      margin: 0.65rem 0.75rem 0.45rem;
+      padding: 0.48rem 0.65rem;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.825rem;
       cursor: pointer;
-      transition: var(--transition);
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
     }
-    .nav-search-btn:hover { border-color: var(--accent); }
+    .nav-search-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-elevated);
+    }
+
     .kbd {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--radius-xs);
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-muted);
+      line-height: 1.35;
+      white-space: nowrap;
     }
 
     .nav-list {
+      list-style: none;
       flex: 1;
       overflow-y: auto;
-      padding: 0.5rem 0.75rem 1.5rem;
-      list-style: none;
+      padding: 0.25rem 0.5rem 0.75rem;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
 
     .nav-group-title {
-      font-size: 0.7rem;
-      font-weight: 700;
+      padding: 0.85rem 0.55rem 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      padding: 1rem 0.75rem 0.35rem;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
     }
 
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.58rem 0.75rem;
+      gap: 0.55rem;
+      padding: 0.42rem 0.6rem;
       border-radius: var(--radius-sm);
       color: var(--text-muted);
+      font-size: 0.815rem;
+      font-weight: 450;
       cursor: pointer;
       text-decoration: none;
-      font-size: 0.875rem;
+      border: 1px solid transparent;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      margin-bottom: 1px;
+      position: relative;
+    }
+
+    .nav-item svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+
+    .nav-item span:not(.badge):not(.fav-star) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+    .nav-item:hover svg { opacity: 1; }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--accent-border);
       font-weight: 500;
-      transition: var(--transition);
-      margin-bottom: 2px;
+    }
+    .nav-item.active svg {
+      color: var(--accent);
+      opacity: 1;
     }
 
-    .nav-item:hover, .nav-item.active {
-      background: rgba(var(--accent-rgb), 0.12);
-      color: var(--accent);
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 600;
+      padding: 0.1rem 0.34rem;
+      border-radius: var(--radius-xs);
+      background: var(--success-soft);
+      color: var(--terminal-green);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
     }
 
-    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 2; }
-    .nav-item .badge {
-      margin-left: auto;
-      font-size: 0.65rem;
-      padding: 2px 6px;
-      border-radius: 12px;
-      background: rgba(var(--accent-rgb), 0.2);
-      color: var(--accent);
-      font-weight: 700;
+    .fav-star {
+      margin-inline-start: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      opacity: 0;
+      padding-inline: 0.15rem;
+      transition: opacity var(--transition), color var(--transition);
+      flex-shrink: 0;
     }
-    [dir="rtl"] .nav-item .badge {
-      margin-left: 0;
-      margin-right: auto;
+    .nav-item:hover .fav-star,
+    .fav-star.active {
+      opacity: 1;
     }
+    .fav-star.active { color: var(--warning); }
 
     .sidebar-footer {
-      padding: 0.85rem 1.25rem;
+      height: var(--statusbar-height);
+      padding-inline: 0.85rem;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-subtle);
       border-top: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: center;
+      background: var(--bg-panel);
+      flex-shrink: 0;
     }
 
+    /* ==============================
+       MAIN SHELL & HEADER
+       ============================== */
     #main {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
+      height: 100%;
+      background: var(--bg);
       overflow: hidden;
-      position: relative;
     }
 
     header {
-      height: 60px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-surface);
+      height: var(--header-height);
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 1.5rem;
-      gap: 1rem;
+      padding-inline: 1.1rem;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      gap: 0.75rem;
     }
 
-    .top-left { display: flex; align-items: center; gap: 1rem; min-width: 0; }
-    .tool-title { font-size: 1.05rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .top-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
-
-    .lang-select {
-      padding: 0.35rem 0.6rem;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-family: inherit;
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
     }
 
-    button, .btn {
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.5rem 0.9rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      cursor: pointer;
+    .header-path {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      transition: var(--transition);
-      text-decoration: none;
-    }
-    button:hover, .btn:hover { background: var(--border); }
-    button:disabled, .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn-icon { padding: 0.45rem; border-radius: var(--radius-sm); }
-
-    .workspace {
-      flex: 1;
-      display: none;
-      flex-direction: column;
-      overflow-y: auto;
-      padding: 1.5rem;
-    }
-    .workspace.active { display: flex; }
-
-    .split-pane {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      flex: 1;
-      min-height: 440px;
-    }
-
-    .pane-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .pane-header {
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(0, 0, 0, 0.02);
-    }
-    .pane-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); }
-    .pane-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-
-    textarea, input[type="text"], input[type="number"], select {
+      gap: 0.35rem;
       font-family: var(--font-mono);
-      font-size: 0.875rem;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
       background: var(--bg-input);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem;
-      outline: none;
-      transition: var(--transition);
-    }
-    textarea:focus, input:focus, select:focus { border-color: var(--border-focus); }
-    textarea { width: 100%; height: 100%; resize: none; border: none; border-radius: 0; direction: ltr; text-align: left; }
-
-    /* Home Hero & Grid */
-    .hero-card {
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      margin-bottom: 1.5rem;
-    }
-    .hero-card h1 {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
-      background: linear-gradient(135deg, #818cf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-card p {
-      color: var(--text-muted);
-      max-width: 700px;
-      margin: 0 auto 1.5rem;
-      line-height: 1.7;
-      font-size: 0.95rem;
-    }
-    .home-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .home-feature-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      transition: var(--transition);
-    }
-    .home-feature-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .home-feature-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
-    .home-feature-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
-
-    .dropzone {
-      border: 2px dashed var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      background: var(--bg-surface);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.04);
-    }
-    .checkerboard {
-      background-color: #ffffff;
-      background-image: 
-        linear-gradient(45deg, #e5e7eb 25%, transparent 25%), 
-        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%), 
-        linear-gradient(45deg, transparent 75%, #e5e7eb 75%), 
-        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-    }
-    [data-theme="dark"] .checkerboard {
-      background-color: #1f2937;
-      background-image: 
-        linear-gradient(45deg, #111827 25%, transparent 25%), 
-        linear-gradient(-45deg, #111827 25%, transparent 25%), 
-        linear-gradient(45deg, transparent 75%, #111827 75%), 
-        linear-gradient(-45deg, transparent 75%, #111827 75%);
+      padding: 0.16rem 0.48rem;
+      border-radius: var(--radius-xs);
+      white-space: nowrap;
     }
 
-    .progress-bar-container {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-card);
-      border-radius: 4px;
+    .tool-title {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
       overflow: hidden;
-      margin: 1rem 0;
-      display: none;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), #c084fc);
-      transition: width 0.3s ease;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    #search-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 15vh;
-    }
-    #search-modal.active { display: flex; }
-    .search-box {
-      width: 560px;
-      max-width: 90vw;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .search-input-wrap {
+    .top-actions {
       display: flex;
       align-items: center;
-      padding: 0.85rem 1.25rem;
-      border-bottom: 1px solid var(--border);
+      gap: 0.65rem;
+      flex-shrink: 0;
     }
-    .search-input-wrap input {
-      border: none;
-      background: transparent;
-      font-size: 1rem;
-      width: 100%;
-      font-family: inherit;
-    }
-    .search-results {
-      max-height: 340px;
-      overflow-y: auto;
-      list-style: none;
-      padding: 0.5rem;
-    }
-    .search-results li {
-      padding: 0.65rem 1rem;
+
+    .lang-select {
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
+      padding: 0.28rem 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .lang-select:hover, .lang-select:focus {
+      border-color: var(--border-strong);
+    }
+
+    #privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--terminal-green);
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Top Category Bar */
+    #top-category-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 1.1rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #top-category-bar::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      padding: 0.28rem 0.68rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .cat-pill:hover {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .cat-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* ==============================
+       WORKSPACES
+       ============================== */
+    .workspace {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 1.15rem 1.25rem;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .workspace.active {
+      display: flex;
+    }
+
+    /* ==============================
+       HOME: DEVELOPER COMMAND HUB (Bento + Swiss Brutalist + Dot Grid)
+       ============================== */
+    #workspace-home {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 2rem 1.5rem 2.25rem;
+      align-items: center;
+    }
+
+    .hub-container {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .hub-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 1.35rem 1.5rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hub-hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: pointer;
-    }
-    .search-results li.selected, .search-results li:hover {
-      background: rgba(var(--accent-rgb), 0.12);
-      color: var(--accent);
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
-    #toast {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
+    .hub-brand-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .hub-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
       background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.65rem 1.25rem;
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow);
-      font-size: 0.875rem;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: var(--transition);
-      z-index: 200;
-    }
-    [dir="rtl"] #toast { right: auto; left: 1.5rem; }
-    #toast.show { transform: translateY(0); opacity: 1; }
-
-    .diff-line-insert { background: rgba(16, 185, 129, 0.15); color: var(--success); padding: 2px 4px; border-radius: 2px; }
-    .diff-line-delete { background: rgba(239, 68, 68, 0.15); color: var(--danger); padding: 2px 4px; border-radius: 2px; }
-
-    .tree-node { font-family: var(--font-mono); font-size: 0.85rem; padding-left: 1.25rem; direction: ltr; text-align: left; }
-    .tree-key { color: #818cf8; cursor: pointer; font-weight: 500; }
-    .tree-val-string { color: #34d399; }
-    .tree-val-number { color: #fbbf24; }
-    .tree-val-boolean { color: #f472b6; }
-    .tree-val-null { color: var(--text-muted); font-style: italic; }
-
-    @media (max-width: 860px) {
-      #sidebar {
-        position: fixed;
-        left: -295px;
-        top: 0;
-        bottom: 0;
-      }
-      [dir="rtl"] #sidebar {
-        left: auto;
-        right: -295px;
-      }
-      #sidebar.mobile-open { left: 0; }
-      [dir="rtl"] #sidebar.mobile-open { right: 0; left: auto; }
-      #mobile-toggle { display: inline-flex !important; }
-      .split-pane { grid-template-columns: 1fr; }
-      #privacy-badge { display: none !important; }
-    }
-
-    /* Polished Minimal Home */
-    #workspace-home {
-      position: relative;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(99, 102, 241, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 75%, rgba(192, 132, 252, 0.12), transparent 42%);
-    }
-    .home-hero-shell {
-      text-align: center;
-      max-width: 640px;
-      width: 100%;
-      padding: 3rem 2.25rem;
-      background: rgba(17, 24, 39, 0.55);
-      border: 1px solid rgba(129, 140, 248, 0.22);
-      border-radius: 24px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.45);
-    }
-    [data-theme="light"] .home-hero-shell {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(79, 70, 229, 0.18);
-      box-shadow: 0 20px 50px -15px rgba(79, 70, 229, 0.14);
-    }
-    .home-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.12);
-      border: 1px solid rgba(var(--accent-rgb), 0.28);
-      margin-bottom: 1.25rem;
-    }
-    .home-logo-wrap {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 1.1rem;
-      border-radius: 20px;
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(192, 132, 252, 0.2));
-      border: 1px solid rgba(129, 140, 248, 0.3);
-      box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.45);
+      flex-shrink: 0;
     }
+
+    .hub-logo-box img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hub-title-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hub-title-line {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
     .home-title {
-      font-size: 2.35rem;
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 0.75rem;
-      background: linear-gradient(135deg, #818cf8 0%, #c084fc 55%, #f472b6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--text);
+      line-height: 1.2;
     }
+
     .home-subtitle {
+      font-size: 0.85rem;
       color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.75;
-      max-width: 500px;
-      margin: 0 auto 2rem;
+      max-width: 72ch;
+      line-height: 1.55;
     }
-    .home-cta-row {
+
+    .hub-meta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-xs);
+      white-space: nowrap;
+    }
+
+    /* Command Prompt Bar */
+    .cmd-trigger-bar {
+      width: 100%;
       display: flex;
-      gap: 0.85rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+      text-align: start;
     }
-    .home-cta-row .btn {
-      padding: 0.68rem 1.35rem;
-      font-size: 0.9rem;
-      border-radius: 10px;
+    .cmd-trigger-bar:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
-    .home-cta-row .btn-primary {
-      box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.6);
+
+    .cmd-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
     }
-    .home-shortcuts-bar {
+    .cmd-prompt-glyph {
+      color: var(--terminal-green);
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .cmd-trigger-shortcut {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    /* Bento Grid */
+    .bento-section-label {
       display: flex;
-      gap: 0.9rem 1.2rem;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      padding-inline: 0.1rem;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .bento-card {
+      grid-column: span 4;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+      text-align: start;
+      color: var(--text);
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+      min-height: 118px;
+      position: relative;
+    }
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+      transform: translateY(-1px);
+    }
+    .bento-card.featured {
+      grid-column: span 5;
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-card) 100%);
+    }
+    .bento-card.featured:hover {
+      border-color: var(--accent);
+    }
+    .bento-card.span-4 { grid-column: span 4; }
+    .bento-card.span-3 { grid-column: span 3; }
+    .bento-card.diag-card {
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+    .bento-card.diag-card:hover {
+      border-style: solid;
+      border-color: var(--terminal-green);
+    }
+
+    .bento-head {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .bento-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .bento-card.featured .bento-icon {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .bento-card.green-icon .bento-icon {
+      color: var(--terminal-green);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .bento-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-subtle);
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--radius-xs);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .bento-tag.live {
+      color: var(--terminal-green);
+      border-color: rgba(16, 185, 129, 0.3);
+      background: var(--success-soft);
+    }
+
+    .bento-title {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .bento-desc {
       font-size: 0.78rem;
       color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
+      line-height: 1.45;
+    }
+
+    /* Recent & Favorites Shelves */
+    .hub-shelf-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .home-recent-wrap {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.95rem;
+    }
+
+    .home-recent-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
+      margin-bottom: 0.55rem;
+    }
+
+    .recent-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .recent-pill {
+      padding: 0.28rem 0.62rem;
+      border-radius: var(--radius-xs);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .recent-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .fav-pill .fav-dot { color: var(--warning); }
+
+    .home-shortcuts-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
     .home-shortcuts-bar > span {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
     }
-    @media (max-width: 600px) {
-      .home-hero-shell { padding: 2.25rem 1.25rem; }
-      .home-title { font-size: 1.85rem; }
+
+    /* Hidden semantic trigger for existing Self-Test listener compatibility */
+    .home-diag-btn {
+      font-family: var(--font-mono);
     }
 
-
-    /* Top Category Bar */
-    #top-category-bar {
-      display: flex;
+    /* ==============================
+       BUTTONS & INPUTS
+       ============================== */
+    button, .btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-base);
-      overflow-x: auto;
-      scrollbar-width: thin;
-      flex-shrink: 0;
-    }
-    .cat-pill {
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
       cursor: pointer;
-      transition: var(--transition);
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+      text-decoration: none;
+      line-height: 1.3;
     }
-    .cat-pill:hover {
-      border-color: var(--accent);
-      color: var(--text-main);
+    button:hover:not(:disabled), .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--text-subtle);
     }
-    .cat-pill.active {
+    button:disabled, .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #FFFFFF;
+      font-weight: 550;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
-
-    /* Visual Polish & Micro-interactions (v6) */
-    .workspace.active {
-      animation: wsFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
     }
-    @keyframes wsFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Softer borders & refined light mode palette */
-    [data-theme="dark"] {
-      --border: rgba(148, 163, 184, 0.16);
-      --border-focus: #818cf8;
-    }
-    [data-theme="light"] {
-      --bg-base: #f5f7fb;
-      --bg-surface: #ffffff;
-      --bg-card: #eef2f7;
-      --border: rgba(15, 23, 42, 0.1);
-      --border-focus: #4f46e5;
+    .btn-icon:hover {
+      background: var(--bg-hover);
+      border-color: var(--border);
+      color: var(--text);
     }
 
-    /* Elevated pane cards with subtle focus glow */
-    .pane-card {
-      box-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.18);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .pane-card:focus-within {
-      border-color: rgba(var(--accent-rgb), 0.55);
-      box-shadow: 0 8px 28px -8px rgba(var(--accent-rgb), 0.2);
-    }
-    [data-theme="light"] .pane-card {
-      box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
+    button.copied-flash {
+      border-color: var(--terminal-green) !important;
+      color: var(--terminal-green) !important;
+      background: var(--success-soft) !important;
     }
 
-    /* Better code/text readability */
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    select,
     textarea {
-      line-height: 1.6;
-      padding: 0.9rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.65rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="password"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
-    /* Tabular numbers for counters & stats */
-    #stat-words, #stat-chars, #stat-sentences, #stat-read-time,
-    #ar-result, #pass-entropy, input[type="number"] {
-      font-variant-numeric: tabular-nums;
+    textarea {
+      resize: none;
+      line-height: 1.55;
+      width: 100%;
     }
 
-    /* Fade mask on top category bar edges for smooth horizontal scroll */
-    #top-category-bar {
-      -webkit-mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
-      mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
-      padding-left: 1.75rem;
-      padding-right: 1.75rem;
+    /* ==============================
+       TERMINAL PANE CARDS (Tools)
+       ============================== */
+    .split-pane {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      flex: 1;
+      min-height: 340px;
     }
 
-    /* Polished toast with status dot */
-    #toast {
+    .pane-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.75rem;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      min-height: 38px;
+      flex-wrap: wrap;
+    }
+
+    .pane-title {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
     }
-    #toast::before {
+
+    .pane-title::before {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--success);
+      background: var(--text-subtle);
+      opacity: 0.55;
+      box-shadow: 11px 0 0 rgba(161, 161, 170, 0.25);
+      margin-inline-end: 10px;
       flex-shrink: 0;
     }
 
-    /* Subtle button press feedback */
-    button:active:not(:disabled), .btn:active:not(:disabled), .cat-pill:active {
-      transform: scale(0.97);
+    .pane-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .pane-actions button,
+    .pane-actions .btn {
+      padding: 0.26rem 0.58rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      border-radius: var(--radius-xs);
     }
 
-    /* Clean thin scrollbars */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.28);
-      border-radius: 999px;
+    .pane-card > textarea {
+      flex: 1;
+      border: none;
+      border-radius: 0;
+      background: var(--bg-input);
+      padding: 0.85rem;
+      min-height: 220px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.45);
+    .pane-card > textarea:focus {
+      box-shadow: inset 0 0 0 1px var(--accent);
     }
 
+    /* Tool utility classes from original tools */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
 
-    /* 2-Second Opaque Entrance Animation */
-    #site-intro-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
+    .status-bar {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 0.3rem 0.1rem;
+    }
+    .status-bar.error { color: var(--danger); }
+    .status-bar.success { color: var(--terminal-green); }
+
+    .dropzone {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 2.2rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg-panel);
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .checkerboard {
+      background-color: var(--checker-a);
+      background-image:
+        linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .tree-view, .diff-view, .markdown-preview, .preview-frame {
+      flex: 1;
+      padding: 0.85rem;
+      overflow: auto;
+      background: var(--bg-input);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .markdown-preview {
+      font-family: var(--font-sans);
+      line-height: 1.65;
+    }
+    .markdown-preview h1, .markdown-preview h2, .markdown-preview h3 { margin: 0.75rem 0 0.4rem; }
+    .markdown-preview code {
+      background: var(--bg-elevated);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+    }
+    .markdown-preview pre {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+    }
+
+    .diff-add { background: rgba(16, 185, 129, 0.16); color: var(--terminal-green); display: block; padding: 0 0.4rem; }
+    .diff-del { background: rgba(239, 68, 68, 0.16); color: var(--danger); display: block; padding: 0 0.4rem; }
+    .diff-same { color: var(--text-muted); display: block; padding: 0 0.4rem; }
+
+    .tree-node { margin-inline-start: 1rem; }
+    .tree-key { color: var(--accent); }
+    .tree-str { color: var(--terminal-green); }
+    .tree-num { color: var(--warning); }
+    .tree-bool { color: #60a5fa; }
+    .tree-null { color: var(--text-subtle); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .hash-row, .base-row, .color-row {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-      padding: 1.5rem;
-      text-align: center;
-      background-color: var(--bg-base);
-      background-image: radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.22), transparent 62%);
-      pointer-events: all;
-      animation: introSplashFade 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      gap: 0.3rem;
+      margin-bottom: 0.75rem;
     }
-    .intro-logo-box {
-      width: 88px;
-      height: 88px;
-      border-radius: 22px;
+    .hash-output {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .hash-output input { flex: 1; }
+
+    .alert-warning {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--warning);
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    #qr-output {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg-surface);
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      box-shadow: 0 18px 45px -10px rgba(99, 102, 241, 0.65);
-      animation: introLogoPop 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      padding: 1.25rem;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      min-height: 220px;
     }
-    .intro-brand-text {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: introLogoPop 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    /* AI Background Remover preview sizing */
+    #bg-preview-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      flex: 1;
     }
-    .intro-quote {
-      max-width: 480px;
-      font-size: 0.92rem;
-      line-height: 1.7;
+    #bg-orig-img, #bg-result-img {
+      max-width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ==============================
+       VS CODE BOTTOM STATUS BAR
+       ============================== */
+    #ide-status-bar {
+      height: var(--statusbar-height);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 0.75rem;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
       color: var(--text-muted);
-      animation: introLogoPop 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      gap: 0.5rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
     }
-    @keyframes introLogoPop {
-      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
-      20% { opacity: 1; transform: scale(1.02) translateY(0); }
-      82% { opacity: 1; transform: scale(1) translateY(0); }
-      100% { opacity: 0; transform: scale(0.97) translateY(-8px); }
-    }
-    @keyframes introSplashFade {
-      0% { opacity: 1; }
-      80% { opacity: 1; }
-      100% { opacity: 0; visibility: hidden; pointer-events: none; }
-    }
-    body.intro-ready #main,
-    body.intro-ready #sidebar {
-      opacity: 0;
-      visibility: hidden;
-    }
-    body.intro-done #main,
-    body.intro-done #sidebar {
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.35s ease;
+    #ide-status-bar::-webkit-scrollbar { display: none; }
+
+    .sb-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
     }
 
+    .sb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      padding: 0 0.35rem;
+      height: var(--statusbar-height);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 500;
+      border-radius: 0;
+      cursor: default;
+    }
+    button.sb-item {
+      cursor: pointer;
+    }
+    button.sb-item:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
 
-    /* v9 + v15: Accessibility, Responsive Mobile, Recent History, Self-Test & Favorites */
-    .skip-link {
+    .sb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terminal-green-bright);
+      flex-shrink: 0;
+    }
+    .sb-sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+    .sb-diag {
+      color: var(--terminal-green);
+    }
+
+    /* ==============================
+       MODALS (Command Palette & Diagnostics)
+       ============================== */
+    #search-modal, #diag-modal {
+      display: none;
       position: fixed;
-      top: -100px;
-      left: 1rem;
-      z-index: 10000;
-      padding: 0.6rem 1rem;
-      background: var(--accent);
-      color: #fff;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 300;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10vh 1rem 1rem;
+      backdrop-filter: blur(4px);
+    }
+    #search-modal.active, #diag-modal.active {
+      display: flex;
+    }
+
+    .search-box, .diag-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+    #search-palette-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      font-size: 0.9rem;
+      padding: 0.25rem;
+    }
+
+    .search-results {
+      list-style: none;
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 0.4rem;
+    }
+    .search-results li {
+      padding: 0.55rem 0.75rem;
       border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-results li:hover, .search-results li.selected {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .diag-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
       font-size: 0.85rem;
       font-weight: 600;
-      text-decoration: none;
-      transition: top 0.15s ease;
     }
-    .skip-link:focus { top: 1rem; outline: 2px solid #fff; outline-offset: 2px; }
-    [dir="rtl"] .skip-link { left: auto; right: 1rem; }
-    :focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+    .diag-body {
+      padding: 0.9rem 1rem;
+      max-height: 60vh;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .diag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .diag-pass { color: var(--terminal-green); font-weight: 600; }
+    .diag-fail { color: var(--danger); font-weight: 600; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: calc(var(--statusbar-height) + 14px);
+      inset-inline-end: 16px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      box-shadow: var(--shadow-md);
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==============================
+       RESPONSIVE & MOBILE PERF (persian-rtl-perf)
+       ============================== */
+    @media (max-width: 1024px) {
+      .bento-card.featured,
+      .bento-card.span-4,
+      .bento-card.span-3,
+      .bento-card {
+        grid-column: span 6;
+      }
+      .split-pane, #bg-preview-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        inset-inline-start: 0;
+        height: 100dvh;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      [dir="rtl"] #sidebar {
+        transform: translateX(100%);
+      }
+      #sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      #mobile-toggle {
+        display: inline-flex !important;
+      }
+      #privacy-badge, .header-path {
+        display: none !important;
+      }
+      /* Remove heavy backdrop-filter on mobile */
+      #search-modal, #diag-modal {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(9, 9, 11, 0.82);
+      }
+      .workspace {
+        padding: 0.9rem;
+      }
+      #workspace-home {
+        padding: 1rem 0.85rem 1.5rem;
+      }
+      .hub-hero {
+        padding: 1rem;
+      }
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-card.featured,
+      .bento-card.span-4,
+      .bento-card.span-3,
+      .bento-card {
+        grid-column: span 1;
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      /* Prevent iOS Safari auto-zoom on form inputs */
+      input[type="text"],
+      input[type="number"],
+      input[type="password"],
+      input[type="search"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+      button, .btn, .nav-item, .cat-pill {
+        min-height: 40px;
+      }
+      #ide-status-bar {
+        padding-inline: 0.5rem;
+      }
+      .sb-hide-mobile {
+        display: none;
+      }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -828,139 +1526,11 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      #site-intro-overlay { display: none !important; }
-      body.intro-ready #main, body.intro-ready #sidebar { opacity: 1 !important; visibility: visible !important; }
     }
-
-    /* Guaranteed CSS fallback so page NEVER gets stuck behind intro */
-    body.intro-ready #main,
-    body.intro-ready #sidebar {
-      animation: guaranteedReveal 0.35s ease 2.1s forwards;
-    }
-    @keyframes guaranteedReveal { to { opacity: 1; visibility: visible; } }
-    #site-intro-overlay {
-      animation: introSplashFade 2s cubic-bezier(0.16, 1, 0.3, 1) forwards, forceHideOverlay 0.1s linear 2.25s forwards;
-    }
-    @keyframes forceHideOverlay {
-      to { opacity: 0; visibility: hidden; display: none; pointer-events: none; }
-    }
-
-    /* Favorites star icon */
-    .fav-star {
-      margin-left: auto;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      opacity: 0.45;
-      padding: 0 3px;
-      border-radius: 4px;
-      transition: var(--transition);
-      cursor: pointer;
-    }
-    [dir="rtl"] .fav-star { margin-left: 0; margin-right: auto; }
-    .fav-star:hover, .fav-star.active { opacity: 1; color: #fbbf24; }
-    .nav-item .badge + .fav-star { margin-left: 0.3rem; }
-    [dir="rtl"] .nav-item .badge + .fav-star { margin-left: 0; margin-right: 0.3rem; }
-
-    /* Recent History on Home */
-    .home-recent-wrap {
-      margin-top: 1.5rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-    .home-recent-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 0.65rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-    .recent-pills { display: flex; gap: 0.45rem; justify-content: center; flex-wrap: wrap; }
-    .recent-pill {
-      padding: 0.32rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .recent-pill:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Self-Test Modal */
-    .home-diag-btn { margin-top: 1.1rem; font-size: 0.78rem; padding: 0.4rem 0.85rem; border-radius: 999px; }
-    #diag-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(0,0,0,0.65);
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    #diag-modal.active { display: flex; }
-    .diag-box {
-      width: 560px; max-width: 95vw; max-height: 80vh;
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); box-shadow: var(--shadow);
-      display: flex; flex-direction: column; overflow: hidden;
-    }
-    .diag-header { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
-    .diag-body { padding: 1rem 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.84rem; }
-    .diag-row { display: flex; align-items: center; justify-content: space-between; padding: 0.45rem 0.65rem; border-radius: var(--radius-sm); background: var(--bg-card); }
-    .diag-pass { color: var(--success); font-weight: 700; font-size: 0.75rem; }
-    .diag-fail { color: var(--danger); font-weight: 700; font-size: 0.75rem; }
-
-    /* New tool helpers */
-    .tool-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .strength-bar { height: 8px; border-radius: 99px; background: var(--bg-card); overflow: hidden; margin-top: 0.4rem; }
-    .strength-fill { height: 100%; width: 0%; transition: width 0.25s ease, background 0.25s ease; }
-    .gradient-preview { height: 160px; border-radius: 12px; border: 1px solid var(--border); }
-
-    @media (max-width: 640px) {
-      header { padding: 0 0.85rem; height: 56px; }
-      .workspace { padding: 0.9rem; }
-      .pane-header { flex-wrap: wrap; gap: 0.5rem; }
-      .pane-actions { width: 100%; justify-content: flex-start; }
-      .split-pane { min-height: 360px; gap: 0.85rem; }
-      .top-actions { gap: 0.4rem; }
-      .lang-select { padding: 0.3rem 0.45rem; font-size: 0.75rem; }
-      #top-category-bar { padding: 0.45rem 0.85rem; }
-      .home-hero-shell { padding: 1.75rem 1rem; border-radius: 18px; }
-      .home-title { font-size: 1.65rem; }
-      .home-cta-row .btn { width: 100%; justify-content: center; }
-      button, .btn { min-height: 38px; }
-      textarea { min-height: 180px; }
-      .tool-grid-2 { grid-template-columns: 1fr; }
-    }
-
   </style>
 </head>
-<body class="intro-ready">
+<body>
   <a href="#main" class="skip-link" data-i18n="skipLink">Skip to main content</a>
-  <div id="site-intro-overlay" aria-hidden="true">
-    <div class="intro-logo-box">
-      <img src="./logo my site.webp" alt="OpenKit" style="width:54px; height:54px; object-fit:contain;" onerror="this.style.display='none'">
-    </div>
-    <div class="intro-brand-text">OpenKit</div>
-    <p class="intro-quote" data-i18n="introQuote">Great tools don’t just save time—they keep your ideas yours.</p>
-  </div>
-
-    <script>
-    setTimeout(function () {
-      var ov = document.getElementById('site-intro-overlay');
-      if (ov) ov.remove();
-      document.body.classList.remove('intro-ready');
-      document.body.classList.add('intro-done');
-    }, 2050);
-  </script>
   <div id="sidebar-overlay"></div>
 
   <!-- Sidebar -->
@@ -968,17 +1538,20 @@
     <div class="brand">
       <h1 onclick="switchTool('home')">
         <img src="./logo my site.webp" alt="OpenKit logo" class="brand-logo" onerror="this.style.display='none'">
-        OpenKit
+        <span>OpenKit</span>
       </h1>
-      <button id="theme-toggle" class="btn-icon" title="Toggle Theme (Alt+T)">
-        <svg id="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        <svg id="theme-moon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
+      <div style="display:flex; align-items:center; gap:0.35rem;">
+        <span class="local-dot" data-i18n="bLocal">local</span>
+        <button id="theme-toggle" class="btn-icon" title="Toggle Theme (Alt+Shift+T)" aria-label="Toggle Theme">
+          <svg id="theme-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="theme-moon" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
 
-    <button class="nav-search-btn" id="open-search">
+    <button class="nav-search-btn" id="open-search" type="button">
       <span style="display:flex; align-items:center; gap:0.4rem;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span style="color:var(--terminal-green); font-weight:700;">&gt;_</span>
         <span data-i18n="search">Search tools...</span>
       </span>
       <span class="kbd">Ctrl+K</span>
@@ -999,11 +1572,11 @@
       </a></li>
       <li><a class="nav-item" data-tool="ai-detector">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 6l-.7 3H9l-.7-3A7 7 0 0 1 12 2z"/><line x1="9" y1="21" x2="15" y2="21"/></svg>
-        <span>AI Text Detector</span>
+        <span data-i18n="tAiDetector">AI Text Detector</span>
       </a></li>
       <li><a class="nav-item" data-tool="ai-summarizer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/></svg>
-        <span>AI Summarizer</span>
+        <span data-i18n="tAiSummarizer">AI Summarizer</span>
       </a></li>
 
       <div class="nav-group-title" data-i18n="catData">Formatters & Data</div>
@@ -1061,19 +1634,20 @@
     <header>
       <div class="top-left">
         <button id="mobile-toggle" class="btn-icon" style="display:none;" aria-label="Toggle Navigation">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
+        <span class="header-path" id="header-breadcrumb-path">~/</span>
         <span class="tool-title" id="current-tool-title">Home</span>
       </div>
       <div class="top-actions">
         <select id="lang-switcher" class="lang-select" aria-label="Language">
-          <option value="en">English (EN)</option>
+          <option value="en">EN</option>
           <option value="fa">فارسی (FA)</option>
-          <option value="es">Español (ES)</option>
-          <option value="tr">Türkçe (TR)</option>
+          <option value="es">ES</option>
+          <option value="tr">TR</option>
         </select>
-        <span id="privacy-badge" style="font-size:0.75rem; color:var(--success); display:flex; align-items:center; gap:0.35rem; font-weight:600;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span id="privacy-badge">
+          <span class="sb-dot"></span>
           <span data-i18n="privacy">100% Client-Side Privacy</span>
         </span>
       </div>
@@ -1090,36 +1664,148 @@
       <button class="cat-pill" data-cat="catCalc" data-i18n="catCalc">Calculators & Generators</button>
     </nav>
 
-    <!-- HOME WORKSPACE (Polished & Minimal) -->
+    <!-- HOME WORKSPACE: Developer Command Hub -->
     <section class="workspace active" id="workspace-home">
-      <div class="home-hero-shell">
-        <div class="home-pill" data-i18n="heroBadge">✨ 31 Tools • 100% Client-Side • 4 Languages</div>
-        <div class="home-logo-wrap">
-          <img src="./logo my site.webp" alt="OpenKit" style="width:52px; height:52px; object-fit:contain; display:block;" onerror="this.style.display='none'">
+      <div class="hub-container">
+        <div class="hub-hero">
+          <div class="hub-hero-top">
+            <div class="hub-brand-row">
+              <div class="hub-logo-box">
+                <img src="./logo my site.webp" alt="OpenKit" onerror="this.style.display='none'">
+              </div>
+              <div class="hub-title-stack">
+                <div class="hub-title-line">
+                  <h1 class="home-title" data-i18n="heroTitle">Welcome to OpenKit Suite</h1>
+                  <span class="local-dot" data-i18n="bLocal">local</span>
+                </div>
+                <p class="home-subtitle" data-i18n="heroDesc">
+                  A fast, privacy-first, open-source developer toolkit with 39 tools running completely inside your browser with zero server uploads.
+                </p>
+              </div>
+            </div>
+            <div class="hub-meta-pill" data-i18n="heroBadge">● 39 Tools • 100% Client-Side • 4 Languages</div>
+          </div>
+
+          <button class="cmd-trigger-bar" type="button" onclick="openSearch()" aria-label="Open command palette">
+            <span class="cmd-trigger-left">
+              <span class="cmd-prompt-glyph">&gt;_</span>
+              <span data-i18n="cmdPlaceholder">Search 39 tools...</span>
+            </span>
+            <span class="cmd-trigger-shortcut">
+              <span class="kbd">Ctrl+K</span>
+              <span class="kbd">/</span>
+            </span>
+          </button>
         </div>
-        <h1 class="home-title" data-i18n="heroTitle">Welcome to OpenKit Suite</h1>
-        <p class="home-subtitle" data-i18n="heroDesc">
-          A fast, privacy-first, open-source developer toolkit with 31 tools running completely inside your browser with zero server uploads.
-        </p>
-        <div class="home-cta-row">
-          <button class="btn btn-primary" onclick="switchTool('bg-remover')" data-i18n="openBgBtn">AI Background Remover</button>
-          <button class="btn" onclick="openSearch()" data-i18n="searchBtn">Search Tools (Ctrl+K)</button>
+
+        <div class="bento-section-label">
+          <span data-i18n="hubQuickTitle">QUICK ACCESS</span>
+          <span class="bidi-ltr">39 / 39 READY</span>
         </div>
+
+        <div class="bento-grid">
+          <button class="bento-card featured" type="button" onclick="switchTool('json')">
+            <div class="bento-head">
+              <span class="bento-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2m8-18h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg>
+              </span>
+              <span class="bento-tag">DATA</span>
+            </div>
+            <div>
+              <div class="bento-title" data-i18n="tJson">JSON Formatter</div>
+              <div class="bento-desc" data-i18n="bdJson">Format, minify, and validate JSON payloads locally with instant error positions.</div>
+            </div>
+          </button>
+
+          <button class="bento-card green-icon span-4" type="button" onclick="switchTool('bg-remover')">
+            <div class="bento-head">
+              <span class="bento-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m15 4 4 4L8 19l-4 1 1-4L15 4z"/><circle cx="18" cy="18" r="3"/></svg>
+              </span>
+              <span class="bento-tag live" data-i18n="bOnDevice">ON-DEVICE</span>
+            </div>
+            <div>
+              <div class="bento-title" data-i18n="tBgRemover">AI Background Remover</div>
+              <div class="bento-desc" data-i18n="bdBg">Isolate subjects using browser WASM/WebGPU segmentation with zero uploads.</div>
+            </div>
+          </button>
+
+          <button class="bento-card span-3" type="button" onclick="switchTool('jwt')">
+            <div class="bento-head">
+              <span class="bento-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span class="bento-tag">SEC</span>
+            </div>
+            <div>
+              <div class="bento-title" data-i18n="tJwt">JWT Decoder</div>
+              <div class="bento-desc" data-i18n="bdJwt">Inspect header &amp; claims offline with signature warning.</div>
+            </div>
+          </button>
+
+          <button class="bento-card span-4" type="button" onclick="switchTool('regex')">
+            <div class="bento-head">
+              <span class="bento-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14"/></svg>
+              </span>
+              <span class="bento-tag">WEB</span>
+            </div>
+            <div>
+              <div class="bento-title" data-i18n="tRegex">Regex Tester</div>
+              <div class="bento-desc" data-i18n="bdRegex">Test expressions, flags, and live match highlighting inside your browser.</div>
+            </div>
+          </button>
+
+          <button class="bento-card span-4" type="button" onclick="switchTool('hash')">
+            <div class="bento-head">
+              <span class="bento-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+              </span>
+              <span class="bento-tag">CRYPTO</span>
+            </div>
+            <div>
+              <div class="bento-title" data-i18n="tHash">Hash Generator (SHA)</div>
+              <div class="bento-desc" data-i18n="bdHash">Compute SHA-1, SHA-256, and SHA-512 digests via Web Crypto API.</div>
+            </div>
+          </button>
+
+          <button class="bento-card green-icon diag-card span-4" type="button" id="home-diag-card">
+            <div class="bento-head">
+              <span class="bento-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <span class="bento-tag live">TEST</span>
+            </div>
+            <div>
+              <div class="bento-title" data-i18n="runDiagBtn">Run Tool Self-Test</div>
+              <div class="bento-desc" data-i18n="bdDiag">Run automated sanity checks across core formatters, crypto, and security tools.</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="hub-shelf-grid">
+          <div class="home-recent-wrap" id="home-fav-wrap" style="display:none;">
+            <div class="home-recent-label">
+              <span data-i18n="favTitle">Favorites</span>
+            </div>
+            <div class="recent-pills" id="home-fav-pills"></div>
+          </div>
+
+          <div class="home-recent-wrap" id="home-recent-wrap" style="display:none;">
+            <div class="home-recent-label">
+              <span data-i18n="recentTitle">Recently Used</span>
+              <button id="clear-recent-btn" style="padding:0.12rem 0.45rem; font-size:0.68rem; min-height:auto;" data-i18n="clearRecent">Clear</button>
+            </div>
+            <div class="recent-pills" id="home-recent-pills"></div>
+          </div>
+        </div>
+
         <div class="home-shortcuts-bar">
           <span><span class="kbd">Ctrl+K</span> / <span class="kbd">/</span> <span data-i18n="scSearch">Search</span></span>
           <span><span class="kbd">Alt+Shift+H</span> <span data-i18n="home">Home</span></span>
           <span><span class="kbd">Alt+Shift+T</span> <span data-i18n="scTheme">Theme</span></span>
           <span><span class="kbd">Alt+Shift+B</span> <span data-i18n="scBg">BG Remover</span></span>
-        </div>
-        <div class="home-recent-wrap" id="home-recent-wrap" style="display:none;">
-          <div class="home-recent-label">
-            <span data-i18n="recentTitle">Recently Used</span>
-            <button id="clear-recent-btn" style="padding:0.12rem 0.45rem; font-size:0.68rem; min-height:auto;" data-i18n="clearRecent">Clear</button>
-          </div>
-          <div class="recent-pills" id="home-recent-pills"></div>
-        </div>
-        <div>
-          <button class="btn home-diag-btn" id="run-diag-btn" data-i18n="runDiagBtn">Run Tool Self-Test</button>
+          <button class="btn home-diag-btn" id="run-diag-btn" style="padding:0.2rem 0.6rem; font-size:0.71rem; min-height:auto;" data-i18n="runDiagBtn">Run Tool Self-Test</button>
         </div>
       </div>
     </section>
@@ -1136,7 +1822,7 @@
             <option value="transparent" data-i18n="bgOptTrans">Transparent (PNG)</option>
             <option value="#ffffff" data-i18n="bgOptWhite">Solid White</option>
             <option value="#000000" data-i18n="bgOptBlack">Solid Black</option>
-            <option value="#6366f1" data-i18n="bgOptIndigo">Indigo Accent</option>
+            <option value="#3b82f6" data-i18n="bgOptIndigo">Electric Blue</option>
           </select>
           <button id="download-bg-btn" class="btn btn-primary" disabled>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -1645,8 +2331,8 @@
     <section class="workspace" id="workspace-color">
       <div class="pane-card" style="max-width:600px; margin:0 auto; padding:1.5rem; width:100%;">
         <div style="display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem;">
-          <input type="color" id="color-picker" value="#6366f1" style="width:64px; height:64px; border:none; cursor:pointer;" />
-          <input type="text" id="color-hex-input" value="#6366f1" style="font-size:1.1rem; flex:1;" />
+          <input type="color" id="color-picker" value="#3b82f6" style="width:64px; height:64px; border:none; cursor:pointer;" />
+          <input type="text" id="color-hex-input" value="#3b82f6" style="font-size:1.1rem; flex:1;" />
         </div>
         <div style="display:flex; flex-direction:column; gap:0.75rem;">
           <div><label style="font-size:0.8rem; color:var(--text-muted);">RGB</label><input type="text" id="color-rgb-val" readonly style="width:100%;" /></div>
@@ -1787,8 +2473,8 @@
         <h2 style="font-size:1.1rem;">CSS Gradient Generator</h2>
         <div id="grad-preview" class="gradient-preview"></div>
         <div class="tool-grid-2">
-          <div><label style="font-size:0.8rem; color:var(--text-muted);">Color 1</label><input type="color" id="grad-c1" value="#6366f1" style="width:100%; height:40px;" /></div>
-          <div><label style="font-size:0.8rem; color:var(--text-muted);">Color 2</label><input type="color" id="grad-c2" value="#c084fc" style="width:100%; height:40px;" /></div>
+          <div><label style="font-size:0.8rem; color:var(--text-muted);">Color 1</label><input type="color" id="grad-c1" value="#3b82f6" style="width:100%; height:40px;" /></div>
+          <div><label style="font-size:0.8rem; color:var(--text-muted);">Color 2</label><input type="color" id="grad-c2" value="#10b981" style="width:100%; height:40px;" /></div>
         </div>
         <div><label style="font-size:0.8rem; color:var(--text-muted);">Angle: <span id="grad-ang-val">135</span>°</label><input type="range" id="grad-ang" min="0" max="360" value="135" style="width:100%;" /></div>
         <input type="text" id="grad-css" readonly style="width:100%;" />
@@ -1801,7 +2487,7 @@
         <div class="pane-card">
           <div class="pane-header"><span class="pane-title">SVG Source</span><div class="pane-actions"><button id="svg-dl-btn" class="btn btn-primary">Download SVG</button></div></div>
           <textarea id="svg-input">&lt;svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg"&gt;
-  &lt;circle cx="100" cy="100" r="80" fill="#6366f1" /&gt;
+  &lt;circle cx="100" cy="100" r="80" fill="#3b82f6" /&gt;
   &lt;text x="100" y="108" text-anchor="middle" fill="#fff" font-size="26" font-family="sans-serif"&gt;OpenKit&lt;/text&gt;
 &lt;/svg&gt;</textarea>
         </div>
@@ -1824,6 +2510,32 @@
         <a id="vr-dl" class="btn" style="display:none;" download="recording.webm">Download Audio</a>
       </div>
     </section>
+
+    <!-- VS Code-style Bottom Status Bar -->
+    <footer id="ide-status-bar" aria-label="Status Bar">
+      <div class="sb-group">
+        <span class="sb-item"><span class="sb-dot"></span><span data-i18n="sbClient">100% Client-Side</span></span>
+        <span class="sb-sep sb-hide-mobile">·</span>
+        <span class="sb-item" data-i18n="sbTools">39 Tools</span>
+        <span class="sb-sep sb-hide-mobile">·</span>
+        <span class="sb-item sb-hide-mobile">UTF-8</span>
+        <span class="sb-sep sb-hide-mobile">·</span>
+        <span class="sb-item sb-hide-mobile" id="sb-active-tool">home</span>
+      </div>
+      <div class="sb-group">
+        <button class="sb-item" id="sb-lang-btn" type="button" title="Cycle Language">
+          <span id="sb-lang-label">EN</span>
+        </button>
+        <span class="sb-sep">·</span>
+        <button class="sb-item sb-hide-mobile" id="sb-search-btn" type="button" title="Open Command Palette">
+          <span class="kbd" style="font-size:0.62rem; padding:0.04rem 0.28rem;">Ctrl+K</span>
+        </button>
+        <button class="sb-item sb-diag" id="sb-diag-btn" type="button" title="Run Automated Tool Self-Test">
+          <span>✓</span>
+          <span data-i18n="sbDiag">Self-Test</span>
+        </button>
+      </div>
+    </footer>
   </main>
 
   <!-- Modal Search (Command Palette) -->
@@ -1855,8 +2567,8 @@
 
   <script>
     const state = {
-      theme: localStorage.getItem('openkit_theme') || 'dark',
-      lang: localStorage.getItem('openkit_lang') || 'en',
+      theme: (() => { try { return localStorage.getItem('openkit_theme') || 'dark'; } catch { return 'dark'; } })(),
+      lang: (() => { try { return localStorage.getItem('openkit_lang') || 'en'; } catch { return 'en'; } })(),
       activeTool: 'home',
       bgBlob: null
     };
@@ -1882,52 +2594,52 @@
     // Multi-language i18n
     const i18n = {
       en: {
-        dir: 'ltr', home: 'Home', search: 'Search tools...', privacy: '100% Client-Side Privacy',
+        dir: 'ltr', bdJson: 'Format, minify, and validate JSON payloads locally with instant error positions.', bdBg: 'Isolate subjects using browser WASM/WebGPU segmentation with zero uploads.', bdJwt: 'Inspect header & claims offline with signature warning.', bdRegex: 'Test expressions, flags, and live match highlighting inside your browser.', bdHash: 'Compute SHA-1, SHA-256, and SHA-512 digests via Web Crypto API.', bdDiag: 'Run automated sanity checks across core formatters, crypto, and security tools.', cmdPlaceholder: 'Search 39 tools...', sbClient: '100% Client-Side', sbTools: '39 Tools', sbDiag: 'Self-Test', favTitle: 'Favorites', hubQuickTitle: 'QUICK ACCESS', hubNoFav: 'Star any tool to pin it here', bLocal: 'local', home: 'Home', search: 'Search tools...', privacy: '100% Client-Side Privacy',
         heroTitle: 'Welcome to OpenKit Suite',
-        heroDesc: 'A fast, privacy-first, open-source developer toolkit with 31 tools running completely inside your browser with zero server uploads. Format data, encode strings, generate hashes, preview code, or remove image backgrounds locally.',
+        heroDesc: 'A fast, privacy-first, open-source developer toolkit with 39 tools running completely inside your browser with zero server uploads. Format data, encode strings, generate hashes, preview code, or remove image backgrounds locally.',
         openBgBtn: 'AI Background Remover', searchBtn: 'Search Tools (Ctrl+K)',
         catAll: 'All', catFav: '★ Favorites', skipLink: 'Skip to main content', recentTitle: 'Recently Used', clearRecent: 'Clear', runDiagBtn: 'Run Tool Self-Test', diagTitle: 'Automated Tool Self-Test', tAiDetector: 'AI Text Detector', tAiSummarizer: 'AI Summarizer', tJson2Ts: 'JSON to TypeScript', tPassStrength: 'Password Strength', tDnsIp: 'DNS & IP Lookup', tGradient: 'Gradient Generator', tSvgEditor: 'SVG Editor', tVoiceRec: 'Voice Recorder', catAI: 'AI & Vision', catData: 'Formatters & Data', catSec: 'Encoders & Security',
         catWeb: 'Web & Media Utilities', catCalc: 'Calculators & Generators',
         f1Title: '🚀 100% Local Processing', f1Desc: 'All data transformations, crypto hashing, and AI segmentation execute locally in your browser without sending files to any server.',
-        f2Title: '🛠️ 31 Categorized Tools', f2Desc: 'Organized into AI & Vision, Formatters & Data, Encoders & Security, Web & Media, and Calculators & Generators.',
+        f2Title: '🛠️ 39 Categorized Tools', f2Desc: 'Organized into AI & Vision, Formatters & Data, Encoders & Security, Web & Media, and Calculators & Generators.',
         f3Title: '🌍 4 Languages + RTL', f3Desc: 'Full interface support for English, Persian (فارسی), Spanish (Español), and Turkish (Türkçe) with automatic RTL switching.',
-        scSearch: 'Search', scTheme: 'Theme', scBg: 'BG Remover', heroBadge: '✨ 31 Tools • 100% Client-Side • 4 Languages', footerCredit: 'Built with 🚀 by Araz Jadidi', tBgRemover: 'AI Background Remover', bOnDevice: 'ON-DEVICE', tJson: 'JSON Formatter', tXml: 'XML Formatter', tSql: 'SQL Formatter', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV to JSON', tJsonToCsv: 'JSON to CSV', tTree: 'JSON Tree Viewer', tTimestamp: 'Unix Timestamp', tBase64: 'Base64 Encode/Decode', tUrl: 'URL Encode/Decode', tEntities: 'HTML Entities', tJwt: 'JWT Decoder', tHash: 'Hash Generator (SHA)', tPassword: 'Password Generator', tUuid: 'UUID Generator', tImgCompress: 'Image Compressor', tQr: 'QR Code Generator', tHtmlPrev: 'HTML Live Preview', tHtmlMini: 'HTML Minifier', tCssMini: 'CSS Minifier', tJsMini: 'JS Minifier', tMarkdown: 'Markdown Preview', tDiff: 'Text Diff Checker', tRegex: 'Regex Tester', tColor: 'Color Converter', tWords: 'Word Counter', tCase: 'Case Converter', tBaseConv: 'Number Base Converter', tLorem: 'Lorem Ipsum Generator', tAspect: 'Aspect Ratio Calculator', introQuote: 'Great tools don’t just save time—they keep your ideas yours.', bgDesc: 'Isolates foreground subjects and removes backdrops client-side using WASM/WebGPU models with zero server uploads.', bgBackdropLabel: 'Backdrop:', bgOptTrans: 'Transparent (PNG)', bgOptWhite: 'Solid White', bgOptBlack: 'Solid Black', bgOptIndigo: 'Indigo Accent', bgDownload: 'Download PNG', bgDropTitle: 'Drop an image here or click to browse', bgDropSub: 'Supports JPG, PNG, and WebP (Up to 15MB)', bgOrig: 'Original', bgResult: 'Background Removed'
+        scSearch: 'Search', scTheme: 'Theme', scBg: 'BG Remover', heroBadge: '● 39 Tools • 100% Client-Side • 4 Languages', footerCredit: 'Built with 🚀 by Araz Jadidi', tBgRemover: 'AI Background Remover', bOnDevice: 'ON-DEVICE', tJson: 'JSON Formatter', tXml: 'XML Formatter', tSql: 'SQL Formatter', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV to JSON', tJsonToCsv: 'JSON to CSV', tTree: 'JSON Tree Viewer', tTimestamp: 'Unix Timestamp', tBase64: 'Base64 Encode/Decode', tUrl: 'URL Encode/Decode', tEntities: 'HTML Entities', tJwt: 'JWT Decoder', tHash: 'Hash Generator (SHA)', tPassword: 'Password Generator', tUuid: 'UUID Generator', tImgCompress: 'Image Compressor', tQr: 'QR Code Generator', tHtmlPrev: 'HTML Live Preview', tHtmlMini: 'HTML Minifier', tCssMini: 'CSS Minifier', tJsMini: 'JS Minifier', tMarkdown: 'Markdown Preview', tDiff: 'Text Diff Checker', tRegex: 'Regex Tester', tColor: 'Color Converter', tWords: 'Word Counter', tCase: 'Case Converter', tBaseConv: 'Number Base Converter', tLorem: 'Lorem Ipsum Generator', tAspect: 'Aspect Ratio Calculator', introQuote: 'Great tools don’t just save time—they keep your ideas yours.', bgDesc: 'Isolates foreground subjects and removes backdrops client-side using WASM/WebGPU models with zero server uploads.', bgBackdropLabel: 'Backdrop:', bgOptTrans: 'Transparent (PNG)', bgOptWhite: 'Solid White', bgOptBlack: 'Solid Black', bgOptIndigo: 'Indigo Accent', bgDownload: 'Download PNG', bgDropTitle: 'Drop an image here or click to browse', bgDropSub: 'Supports JPG, PNG, and WebP (Up to 15MB)', bgOrig: 'Original', bgResult: 'Background Removed'
       },
       fa: {
-        dir: 'rtl', home: 'خانه', search: 'جستجوی ابزارها...', privacy: '۱۰۰٪ پردازش محلی و امن',
+        dir: 'rtl', bdJson: 'فرمت‌دهی، فشرده‌سازی و اعتبارسنجی JSON به‌صورت محلی با نمایش دقیق خطاها.', bdBg: 'جداسازی سوژه با مدل‌های WASM/WebGPU در مرورگر بدون هیچ آپلودی.', bdJwt: 'بررسی هدر و پیلود JWT به‌صورت آفلاین همراه با هشدار عدم تایید امضا.', bdRegex: 'تست عبارات باقاعده، فلگ‌ها و هایلایت زنده تطابق‌ها داخل مرورگر.', bdHash: 'تولید هش‌های SHA-1، SHA-256 و SHA-512 با Web Crypto API.', bdDiag: 'اجرای تست خودکار روی موتورهای فرمت‌دهی، رمزنگاری و امنیت.', cmdPlaceholder: 'جست‌وجو در ۳۹ ابزار...', sbClient: '۱۰۰٪ پردازش محلی', sbTools: '۳۹ ابزار', sbDiag: 'تست خودکار', favTitle: 'علاقه‌مندی‌ها', hubQuickTitle: 'دسترسی سریع', hubNoFav: 'برای پین کردن، کنار ابزار روی ★ بزنید', bLocal: 'محلی', home: 'خانه', search: 'جستجوی ابزارها...', privacy: '۱۰۰٪ پردازش محلی و امن',
         heroTitle: 'به مجموعه ابزارهای OpenKit خوش آمدید',
-        heroDesc: 'یک جعبه‌ابزار سریع، متن‌باز و کاملاً حریم‌خصوصی‌محور با ۳۱ ابزار کاربردی برای برنامه‌نویسان که بدون ارسال هیچ فایلی به سرور، تماماً داخل مرورگر شما اجرا می‌شود.',
+        heroDesc: 'یک جعبه‌ابزار سریع، متن‌باز و کاملاً حریم‌خصوصی‌محور با ۳۹ ابزار کاربردی برای برنامه‌نویسان که بدون ارسال هیچ فایلی به سرور، تماماً داخل مرورگر شما اجرا می‌شود.',
         openBgBtn: 'حذف‌کننده پس‌زمینه هوش مصنوعی', searchBtn: 'جستجوی ابزارها (Ctrl+K)',
         catAll: 'همه', catFav: '★ علاقه‌مندی‌ها', skipLink: 'رفتن به محتوای اصلی', recentTitle: 'ابزارهای اخیر شما', clearRecent: 'پاک کردن', runDiagBtn: 'تست خودکار ابزارها', diagTitle: 'نتیجه تست خودکار ابزارها', tAiDetector: 'تشخیص متن هوش مصنوعی', tAiSummarizer: 'خلاصه‌ساز هوش مصنوعی', tJson2Ts: 'تبدیل JSON به TypeScript', tPassStrength: 'سنجش قدرت رمز عبور', tDnsIp: 'استعلام DNS و IP', tGradient: 'ساخت گرادیان CSS', tSvgEditor: 'ویرایشگر SVG', tVoiceRec: 'ضبط صدا', catAI: 'هوش مصنوعی و تصویر', catData: 'فرمت‌دهی و داده‌ها', catSec: 'رمزنگاری و امنیت',
         catWeb: 'ابزارهای وب و رسانه', catCalc: 'محاسبه‌گرها و مبدل‌ها',
         f1Title: '🚀 پردازش ۱۰۰٪ محلی', f1Desc: 'تمام تبدیل‌ها، هش‌سازی رمزنگاری و هوش مصنوعی بدون آپلود روی سرور مستقیماً داخل مرورگر شما انجام می‌شود.',
-        f2Title: '🛠️ ۳۱ ابزار دسته‌بندی‌شده', f2Desc: 'مرتب‌شده در ۵ دسته‌بندی تخصصی شامل هوش مصنوعی، داده‌ها، امنیت، وب و رسانه، و محاسبه‌گرها.',
+        f2Title: '🛠️ ۳۹ ابزار دسته‌بندی‌شده', f2Desc: 'مرتب‌شده در ۵ دسته‌بندی تخصصی شامل هوش مصنوعی، داده‌ها، امنیت، وب و رسانه، و محاسبه‌گرها.',
         f3Title: '🌍 ۴ زبان + پشتیبانی از راست‌چین', f3Desc: 'پشتیبانی کامل از انگلیسی، فارسی، اسپانیایی و ترکی استانبولی با تغییر جهت خودکار صفحه (RTL).',
-        scSearch: 'جستجو', scTheme: 'تم', scBg: 'حذف پس‌زمینه', heroBadge: '✨ ۳۱ ابزار • پردازش کاملاً محلی • ۴ زبان', footerCredit: 'ساخته‌شده با 🚀 توسط آراز جدیدی', tBgRemover: 'حذف‌کننده پس‌زمینه', bOnDevice: 'محلی', tJson: 'فرمت‌دهنده JSON', tXml: 'فرمت‌دهنده XML', tSql: 'فرمت‌دهنده SQL', tYaml: 'تبدیل YAML ↔ JSON', tCsvToJson: 'CSV به JSON', tJsonToCsv: 'JSON به CSV', tTree: 'نمایش درختی JSON', tTimestamp: 'تبدیل Timestamp', tBase64: 'رمزنگاری/رمزگشایی Base64', tUrl: 'کدگذاری/رمزگشایی URL', tEntities: 'موجودیت‌های HTML', tJwt: 'رمزگشای JWT', tHash: 'تولید هش (SHA)', tPassword: 'تولید رمز عبور', tUuid: 'تولید UUID', tImgCompress: 'فشرده‌ساز تصویر', tQr: 'تولید QR Code', tHtmlPrev: 'پیش‌نمایش زنده HTML', tHtmlMini: 'فشرده‌ساز HTML', tCssMini: 'فشرده‌ساز CSS', tJsMini: 'فشرده‌ساز JS', tMarkdown: 'پیش‌نمایش Markdown', tDiff: 'مقایسه متن (Diff)', tRegex: 'تست‌کننده Regex', tColor: 'تبدیل رنگ', tWords: 'شمارنده کلمات', tCase: 'تبدیل حروف', tBaseConv: 'تبدیل مبنای عدد', tLorem: 'تولید متن لورم', tAspect: 'محاسبه نسبت تصویر', introQuote: 'ابزارهای بزرگ فقط زمان نمی‌خرند؛ ایده‌های شما را در دستان خودتان نگه می‌دارند.', bgDesc: 'سوژه تصویر را جدا کرده و پس‌زمینه را به‌صورت کاملاً محلی با مدل‌های WASM/WebGPU و بدون ارسال به سرور حذف می‌کند.', bgBackdropLabel: 'پس‌زمینه:', bgOptTrans: 'شفاف (PNG)', bgOptWhite: 'سفید یکدست', bgOptBlack: 'مشکی یکدست', bgOptIndigo: 'نیلی شاخص', bgDownload: 'دانلود PNG', bgDropTitle: 'تصویر را اینجا رها کنید یا برای انتخاب کلیک کنید', bgDropSub: 'پشتیبانی از JPG، PNG و WebP (تا ۱۵ مگابایت)', bgOrig: 'اصلی', bgResult: 'پس‌زمینه حذف‌شده'
+        scSearch: 'جستجو', scTheme: 'تم', scBg: 'حذف پس‌زمینه', heroBadge: '● ۳۹ ابزار • پردازش کاملاً محلی • ۴ زبان', footerCredit: 'ساخته‌شده با 🚀 توسط آراز جدیدی', tBgRemover: 'حذف‌کننده پس‌زمینه', bOnDevice: 'محلی', tJson: 'فرمت‌دهنده JSON', tXml: 'فرمت‌دهنده XML', tSql: 'فرمت‌دهنده SQL', tYaml: 'تبدیل YAML ↔ JSON', tCsvToJson: 'CSV به JSON', tJsonToCsv: 'JSON به CSV', tTree: 'نمایش درختی JSON', tTimestamp: 'تبدیل Timestamp', tBase64: 'رمزنگاری/رمزگشایی Base64', tUrl: 'کدگذاری/رمزگشایی URL', tEntities: 'موجودیت‌های HTML', tJwt: 'رمزگشای JWT', tHash: 'تولید هش (SHA)', tPassword: 'تولید رمز عبور', tUuid: 'تولید UUID', tImgCompress: 'فشرده‌ساز تصویر', tQr: 'تولید QR Code', tHtmlPrev: 'پیش‌نمایش زنده HTML', tHtmlMini: 'فشرده‌ساز HTML', tCssMini: 'فشرده‌ساز CSS', tJsMini: 'فشرده‌ساز JS', tMarkdown: 'پیش‌نمایش Markdown', tDiff: 'مقایسه متن (Diff)', tRegex: 'تست‌کننده Regex', tColor: 'تبدیل رنگ', tWords: 'شمارنده کلمات', tCase: 'تبدیل حروف', tBaseConv: 'تبدیل مبنای عدد', tLorem: 'تولید متن لورم', tAspect: 'محاسبه نسبت تصویر', introQuote: 'ابزارهای بزرگ فقط زمان نمی‌خرند؛ ایده‌های شما را در دستان خودتان نگه می‌دارند.', bgDesc: 'سوژه تصویر را جدا کرده و پس‌زمینه را به‌صورت کاملاً محلی با مدل‌های WASM/WebGPU و بدون ارسال به سرور حذف می‌کند.', bgBackdropLabel: 'پس‌زمینه:', bgOptTrans: 'شفاف (PNG)', bgOptWhite: 'سفید یکدست', bgOptBlack: 'مشکی یکدست', bgOptIndigo: 'نیلی شاخص', bgDownload: 'دانلود PNG', bgDropTitle: 'تصویر را اینجا رها کنید یا برای انتخاب کلیک کنید', bgDropSub: 'پشتیبانی از JPG، PNG و WebP (تا ۱۵ مگابایت)', bgOrig: 'اصلی', bgResult: 'پس‌زمینه حذف‌شده'
       },
       es: {
-        dir: 'ltr', home: 'Inicio', search: 'Buscar herramientas...', privacy: '100% Privacidad Local',
+        dir: 'ltr', bdJson: 'Formatea, minifica y valida JSON localmente con posición exacta de errores.', bdBg: 'Aísla sujetos con WASM/WebGPU en el navegador sin subir archivos.', bdJwt: 'Inspecciona cabecera y payload sin conexión con aviso de firma.', bdRegex: 'Prueba expresiones regulares y coincidencias en vivo en tu navegador.', bdHash: 'Calcula hashes SHA-1, SHA-256 y SHA-512 con Web Crypto API.', bdDiag: 'Ejecuta comprobaciones automáticas en formateadores y seguridad.', cmdPlaceholder: 'Buscar 39 herramientas...', sbClient: '100% Local', sbTools: '39 Herramientas', sbDiag: 'Autoprueba', favTitle: 'Favoritos', hubQuickTitle: 'ACCESO RÁPIDO', hubNoFav: 'Marca ★ en cualquier herramienta para fijarla', bLocal: 'local', home: 'Inicio', search: 'Buscar herramientas...', privacy: '100% Privacidad Local',
         heroTitle: 'Bienvenido a OpenKit Suite',
-        heroDesc: 'Un conjunto de herramientas de desarrollo rápido, seguro y de código abierto con 31 utilidades que se ejecutan directamente en tu navegador sin subir archivos al servidor.',
+        heroDesc: 'Un conjunto de herramientas de desarrollo rápido, seguro y de código abierto con 39 utilidades que se ejecutan directamente en tu navegador sin subir archivos al servidor.',
         openBgBtn: 'Eliminador de Fondo IA', searchBtn: 'Buscar Herramientas (Ctrl+K)',
         catAll: 'Todo', catFav: '★ Favoritos', skipLink: 'Saltar al contenido principal', recentTitle: 'Usados recientemente', clearRecent: 'Limpiar', runDiagBtn: 'Autoprueba de herramientas', diagTitle: 'Autoprueba automática', tAiDetector: 'Detector de Texto IA', tAiSummarizer: 'Resumidor IA', tJson2Ts: 'JSON a TypeScript', tPassStrength: 'Fuerza de Contraseña', tDnsIp: 'Consulta DNS e IP', tGradient: 'Generador de Degradados', tSvgEditor: 'Editor SVG', tVoiceRec: 'Grabadora de Voz', catAI: 'IA y Visión', catData: 'Formateadores y Datos', catSec: 'Codificadores y Seguridad',
         catWeb: 'Web y Multimedia', catCalc: 'Calculadoras y Generadores',
         f1Title: '🚀 100% Procesamiento Local', f1Desc: 'Todas las transformaciones y la IA se ejecutan en tu navegador sin enviar datos a servidores.',
-        f2Title: '🛠️ 31 Herramientas por Categoría', f2Desc: 'Organizadas en IA, Datos, Seguridad, Web y Multimedia, y Calculadoras.',
+        f2Title: '🛠️ 39 Herramientas por Categoría', f2Desc: 'Organizadas en IA, Datos, Seguridad, Web y Multimedia, y Calculadoras.',
         f3Title: '🌍 4 Idiomas + RTL', f3Desc: 'Soporte completo para inglés, persa, español y turco con cambio automático de dirección.',
-        scSearch: 'Buscar', scTheme: 'Tema', scBg: 'Quitar Fondo', heroBadge: '✨ 31 Herramientas • 100% Local • 4 Idiomas', footerCredit: 'Creado con 🚀 por Araz Jadidi', tBgRemover: 'Eliminador de Fondo IA', bOnDevice: 'LOCAL', tJson: 'Formateador JSON', tXml: 'Formateador XML', tSql: 'Formateador SQL', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV a JSON', tJsonToCsv: 'JSON a CSV', tTree: 'Visor de Árbol JSON', tTimestamp: 'Marca de Tiempo Unix', tBase64: 'Codificar/Decodificar Base64', tUrl: 'Codificar/Decodificar URL', tEntities: 'Entidades HTML', tJwt: 'Decodificador JWT', tHash: 'Generador Hash (SHA)', tPassword: 'Generador de Contraseñas', tUuid: 'Generador UUID', tImgCompress: 'Compresor de Imágenes', tQr: 'Generador QR', tHtmlPrev: 'Vista Previa HTML', tHtmlMini: 'Minificador HTML', tCssMini: 'Minificador CSS', tJsMini: 'Minificador JS', tMarkdown: 'Vista Previa Markdown', tDiff: 'Comparador de Texto', tRegex: 'Probador Regex', tColor: 'Convertidor de Color', tWords: 'Contador de Palabras', tCase: 'Convertidor de Mayúsculas', tBaseConv: 'Convertidor de Bases', tLorem: 'Generador Lorem Ipsum', tAspect: 'Calculadora de Proporción', introQuote: 'Las grandes herramientas no solo ahorran tiempo: mantienen tus ideas solo tuyas.', bgDesc: 'Aísla el sujeto principal y elimina el fondo en tu dispositivo con modelos WASM/WebGPU, sin subir nada al servidor.', bgBackdropLabel: 'Fondo:', bgOptTrans: 'Transparente (PNG)', bgOptWhite: 'Blanco sólido', bgOptBlack: 'Negro sólido', bgOptIndigo: 'Índigo', bgDownload: 'Descargar PNG', bgDropTitle: 'Arrastra una imagen aquí o haz clic para elegir', bgDropSub: 'Admite JPG, PNG y WebP (hasta 15 MB)', bgOrig: 'Original', bgResult: 'Fondo eliminado'
+        scSearch: 'Buscar', scTheme: 'Tema', scBg: 'Quitar Fondo', heroBadge: '● 39 Herramientas • 100% Local • 4 Idiomas', footerCredit: 'Creado con 🚀 por Araz Jadidi', tBgRemover: 'Eliminador de Fondo IA', bOnDevice: 'LOCAL', tJson: 'Formateador JSON', tXml: 'Formateador XML', tSql: 'Formateador SQL', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV a JSON', tJsonToCsv: 'JSON a CSV', tTree: 'Visor de Árbol JSON', tTimestamp: 'Marca de Tiempo Unix', tBase64: 'Codificar/Decodificar Base64', tUrl: 'Codificar/Decodificar URL', tEntities: 'Entidades HTML', tJwt: 'Decodificador JWT', tHash: 'Generador Hash (SHA)', tPassword: 'Generador de Contraseñas', tUuid: 'Generador UUID', tImgCompress: 'Compresor de Imágenes', tQr: 'Generador QR', tHtmlPrev: 'Vista Previa HTML', tHtmlMini: 'Minificador HTML', tCssMini: 'Minificador CSS', tJsMini: 'Minificador JS', tMarkdown: 'Vista Previa Markdown', tDiff: 'Comparador de Texto', tRegex: 'Probador Regex', tColor: 'Convertidor de Color', tWords: 'Contador de Palabras', tCase: 'Convertidor de Mayúsculas', tBaseConv: 'Convertidor de Bases', tLorem: 'Generador Lorem Ipsum', tAspect: 'Calculadora de Proporción', introQuote: 'Las grandes herramientas no solo ahorran tiempo: mantienen tus ideas solo tuyas.', bgDesc: 'Aísla el sujeto principal y elimina el fondo en tu dispositivo con modelos WASM/WebGPU, sin subir nada al servidor.', bgBackdropLabel: 'Fondo:', bgOptTrans: 'Transparente (PNG)', bgOptWhite: 'Blanco sólido', bgOptBlack: 'Negro sólido', bgOptIndigo: 'Índigo', bgDownload: 'Descargar PNG', bgDropTitle: 'Arrastra una imagen aquí o haz clic para elegir', bgDropSub: 'Admite JPG, PNG y WebP (hasta 15 MB)', bgOrig: 'Original', bgResult: 'Fondo eliminado'
       },
       tr: {
-        dir: 'ltr', home: 'Ana Sayfa', search: 'Araç ara...', privacy: '%100 İstemci Taraflı Gizlilik',
+        dir: 'ltr', bdJson: 'JSON verilerini yerel olarak biçimlendirin, küçültün ve doğrulayın.', bdBg: 'Yükleme olmadan tarayıcıda WASM/WebGPU ile arka planı ayırın.', bdJwt: 'İmza uyarısıyla başlık ve yükü çevrimdışı inceleyin.', bdRegex: 'İfadeleri ve canlı eşleşmeleri tarayıcınızda test edin.', bdHash: 'Web Crypto API ile SHA-1, SHA-256 ve SHA-512 özetleri üretin.', bdDiag: 'Temel biçimlendirici ve güvenlik araçlarında otomatik test çalıştırın.', cmdPlaceholder: '39 araçta ara...', sbClient: '%100 Yerel', sbTools: '39 Araç', sbDiag: 'Otomatik Test', favTitle: 'Favoriler', hubQuickTitle: 'HIZLI ERİŞİM', hubNoFav: 'Sabitlemek için aracın yanındaki ★ simgesine tıklayın', bLocal: 'yerel', home: 'Ana Sayfa', search: 'Araç ara...', privacy: '%100 İstemci Taraflı Gizlilik',
         heroTitle: 'OpenKit Paketine Hoş Geldiniz',
-        heroDesc: 'Sunucuya veri yüklemeden tamamen tarayıcınızda çalışan 31 araca sahip hızlı, güvenli ve açık kaynaklı geliştirici seti.',
+        heroDesc: 'Sunucuya veri yüklemeden tamamen tarayıcınızda çalışan 39 araca sahip hızlı, güvenli ve açık kaynaklı geliştirici seti.',
         openBgBtn: 'Yapay Zeka Arka Plan Silici', searchBtn: 'Araç Ara (Ctrl+K)',
         catAll: 'Tümü', catFav: '★ Favoriler', skipLink: 'Ana içeriğe atla', recentTitle: 'Son Kullanılanlar', clearRecent: 'Temizle', runDiagBtn: 'Tüm Araçları Test Et', diagTitle: 'Otomatik Araç Testi', tAiDetector: 'Yapay Zeka Metin Dedektörü', tAiSummarizer: 'Yapay Zeka Özetleyici', tJson2Ts: 'JSON → TypeScript', tPassStrength: 'Şifre Gücü Testi', tDnsIp: 'DNS & IP Sorgulama', tGradient: 'Gradyan Oluşturucu', tSvgEditor: 'SVG Düzenleyici', tVoiceRec: 'Ses Kaydedici', catAI: 'Yapay Zeka ve Görüntü', catData: 'Biçimlendiriciler ve Veri', catSec: 'Şifreleme ve Güvenlik',
         catWeb: 'Web ve Medya Araçları', catCalc: 'Hesaplayıcılar ve Üreticiler',
         f1Title: '🚀 %100 Yerel İşlem', f1Desc: 'Tüm işlemler ve yapay zeka modelleri sunucuya dosya yüklemeden tarayıcınızda çalışır.',
-        f2Title: '🛠️ 31 Kategorize Araç', f2Desc: 'Yapay Zeka, Veri, Güvenlik, Web/Medya ve Hesaplayıcılar olarak düzenlenmiştir.',
+        f2Title: '🛠️ 39 Kategorize Araç', f2Desc: 'Yapay Zeka, Veri, Güvenlik, Web/Medya ve Hesaplayıcılar olarak düzenlenmiştir.',
         f3Title: '🌍 4 Dil + RTL Desteği', f3Desc: 'İngilizce, Farsça, İspanyolca ve Türkçe tam arayüz desteği.',
-        scSearch: 'Ara', scTheme: 'Tema', scBg: 'Arka Plan', heroBadge: '✨ 31 Araç • %100 Yerel • 4 Dil', footerCredit: 'Araz Jadidi tarafından 🚀 ile geliştirildi', tBgRemover: 'Yapay Zeka Arka Plan Silici', bOnDevice: 'YEREL', tJson: 'JSON Biçimlendirici', tXml: 'XML Biçimlendirici', tSql: 'SQL Biçimlendirici', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV → JSON', tJsonToCsv: 'JSON → CSV', tTree: 'JSON Ağaç Görünümü', tTimestamp: 'Unix Zaman Damgası', tBase64: 'Base64 Kodla/Çöz', tUrl: 'URL Kodla/Çöz', tEntities: 'HTML Varlıkları', tJwt: 'JWT Çözücü', tHash: 'Hash Üretici (SHA)', tPassword: 'Şifre Üretici', tUuid: 'UUID Üretici', tImgCompress: 'Görsel Sıkıştırıcı', tQr: 'QR Kod Üretici', tHtmlPrev: 'Canlı HTML Önizleme', tHtmlMini: 'HTML Küçültücü', tCssMini: 'CSS Küçültücü', tJsMini: 'JS Küçültücü', tMarkdown: 'Markdown Önizleme', tDiff: 'Metin Karşılaştırma', tRegex: 'Regex Test Aracı', tColor: 'Renk Dönüştürücü', tWords: 'Kelime Sayacı', tCase: 'Harf Dönüştürücü', tBaseConv: 'Sayı Tabanı Dönüştürücü', tLorem: 'Lorem Ipsum Üretici', tAspect: 'En-Boy Oranı Hesaplayıcı', introQuote: 'İyi araçlar sadece zaman kazandırmaz; fikirlerinizi yalnızca size ait tutar.', bgDesc: 'Ön plandaki nesneyi ayırır ve sunucuya yükleme yapmadan WASM/WebGPU modelleriyle arka planı tarayıcıda siler.', bgBackdropLabel: 'Arka plan:', bgOptTrans: 'Şeffaf (PNG)', bgOptWhite: 'Düz Beyaz', bgOptBlack: 'Düz Siyah', bgOptIndigo: 'İndigo Vurgu', bgDownload: 'PNG İndir', bgDropTitle: 'Görseli buraya bırakın veya seçmek için tıklayın', bgDropSub: 'JPG, PNG ve WebP destekler (15 MB’a kadar)', bgOrig: 'Orijinal', bgResult: 'Arka Plan Silindi'
+        scSearch: 'Ara', scTheme: 'Tema', scBg: 'Arka Plan', heroBadge: '● 39 Araç • %100 Yerel • 4 Dil', footerCredit: 'Araz Jadidi tarafından 🚀 ile geliştirildi', tBgRemover: 'Yapay Zeka Arka Plan Silici', bOnDevice: 'YEREL', tJson: 'JSON Biçimlendirici', tXml: 'XML Biçimlendirici', tSql: 'SQL Biçimlendirici', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV → JSON', tJsonToCsv: 'JSON → CSV', tTree: 'JSON Ağaç Görünümü', tTimestamp: 'Unix Zaman Damgası', tBase64: 'Base64 Kodla/Çöz', tUrl: 'URL Kodla/Çöz', tEntities: 'HTML Varlıkları', tJwt: 'JWT Çözücü', tHash: 'Hash Üretici (SHA)', tPassword: 'Şifre Üretici', tUuid: 'UUID Üretici', tImgCompress: 'Görsel Sıkıştırıcı', tQr: 'QR Kod Üretici', tHtmlPrev: 'Canlı HTML Önizleme', tHtmlMini: 'HTML Küçültücü', tCssMini: 'CSS Küçültücü', tJsMini: 'JS Küçültücü', tMarkdown: 'Markdown Önizleme', tDiff: 'Metin Karşılaştırma', tRegex: 'Regex Test Aracı', tColor: 'Renk Dönüştürücü', tWords: 'Kelime Sayacı', tCase: 'Harf Dönüştürücü', tBaseConv: 'Sayı Tabanı Dönüştürücü', tLorem: 'Lorem Ipsum Üretici', tAspect: 'En-Boy Oranı Hesaplayıcı', introQuote: 'İyi araçlar sadece zaman kazandırmaz; fikirlerinizi yalnızca size ait tutar.', bgDesc: 'Ön plandaki nesneyi ayırır ve sunucuya yükleme yapmadan WASM/WebGPU modelleriyle arka planı tarayıcıda siler.', bgBackdropLabel: 'Arka plan:', bgOptTrans: 'Şeffaf (PNG)', bgOptWhite: 'Düz Beyaz', bgOptBlack: 'Düz Siyah', bgOptIndigo: 'İndigo Vurgu', bgDownload: 'PNG İndir', bgDropTitle: 'Görseli buraya bırakın veya seçmek için tıklayın', bgDropSub: 'JPG, PNG ve WebP destekler (15 MB’a kadar)', bgOrig: 'Orijinal', bgResult: 'Arka Plan Silindi'
       }
     };
 
@@ -1936,7 +2648,7 @@
       document.documentElement.setAttribute('dir', dict.dir);
       document.documentElement.setAttribute('lang', lang);
       state.lang = lang;
-      localStorage.setItem('openkit_lang', lang);
+      try { localStorage.setItem('openkit_lang', lang); } catch {}
       $('lang-switcher').value = lang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -1952,7 +2664,7 @@
       document.documentElement.setAttribute('data-theme', theme);
       $('theme-sun').style.display = theme === 'dark' ? 'block' : 'none';
       $('theme-moon').style.display = theme === 'dark' ? 'none' : 'block';
-      localStorage.setItem('openkit_theme', theme);
+      try { localStorage.setItem('openkit_theme', theme); } catch {}
     };
     $('theme-toggle').onclick = () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -2806,7 +3518,7 @@
     // ==========================================
     const FAV_KEY = 'openkit_favorites';
     const getFavorites = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; } };
-    const saveFavorites = (list) => localStorage.setItem(FAV_KEY, JSON.stringify(list));
+    const saveFavorites = (list) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch {} };
     const toggleFavorite = (toolId) => {
       let favs = getFavorites();
       if (favs.includes(toolId)) favs = favs.filter(id => id !== toolId);
@@ -2900,7 +3612,7 @@
       if (!toolId || toolId === 'home') return;
       let list = getRecentTools().filter(id => id !== toolId);
       list.unshift(toolId);
-      localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6))); } catch {}
       renderRecentTools();
     };
     const renderRecentTools = () => {
@@ -2918,7 +3630,7 @@
         pills.appendChild(btn);
       });
     };
-    if ($('clear-recent-btn')) $('clear-recent-btn').onclick = () => { localStorage.removeItem(RECENT_KEY); renderRecentTools(); toast('Recent history cleared'); };
+    if ($('clear-recent-btn')) $('clear-recent-btn').onclick = () => { try { localStorage.removeItem(RECENT_KEY); } catch {} renderRecentTools(); toast('Recent history cleared'); };
     const _origSwitchTool = switchTool;
     switchTool = (toolId) => {
       _origSwitchTool(toolId);
@@ -3121,12 +3833,83 @@
       $('vr-start-btn').disabled = false; $('vr-stop-btn').disabled = true;
     };
 
-    setTimeout(() => {
-      document.body.classList.remove('intro-ready');
-      document.body.classList.add('intro-done');
-      const overlayIntro = $('site-intro-overlay');
-      if (overlayIntro) overlayIntro.remove();
-    }, 2000);
+    // IDE Workbench Status Bar & Home Favorites Shelf Sync (zero-conflict observers)
+    const updateStatusBar = () => {
+      const langEl = $('sb-lang-label');
+      if (langEl) langEl.textContent = (state.lang || 'en').toUpperCase();
+      const toolEl = $('sb-active-tool');
+      if (toolEl) toolEl.textContent = state.activeTool === 'home' ? 'home' : state.activeTool;
+      const crumbEl = $('header-breadcrumb-path');
+      if (crumbEl) crumbEl.textContent = state.activeTool === 'home' ? '~/' : `~/tools/${state.activeTool}`;
+    };
+
+    const renderHomeFavorites = () => {
+      const wrap = $('home-fav-wrap'), pills = $('home-fav-pills');
+      if (!wrap || !pills) return;
+      const favs = getFavorites();
+      if (!favs.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      pills.innerHTML = '';
+      favs.forEach(id => {
+        const nav = document.querySelector(`#nav-list .nav-item[data-tool="${id}"]`);
+        const label = nav ? nav.textContent.replace(/ON-DEVICE|محلی|LOCAL|YEREL|★|☆/g, '').trim() : id;
+        const btn = document.createElement('button');
+        btn.className = 'recent-pill fav-pill';
+        btn.innerHTML = `<span class="fav-dot">★</span> ${escapeHtml(label)}`;
+        btn.onclick = () => switchTool(id);
+        pills.appendChild(btn);
+      });
+    };
+
+    // Observe language/dir and favorites changes without mutating original const functions
+    new MutationObserver(() => {
+      updateStatusBar();
+      renderHomeFavorites();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+
+    const favNavEl = $('fav-nav-items');
+    if (favNavEl) {
+      new MutationObserver(() => renderHomeFavorites()).observe(favNavEl, { childList: true });
+    }
+    const titleEl = $('current-tool-title');
+    if (titleEl) {
+      new MutationObserver(() => updateStatusBar()).observe(titleEl, { childList: true, characterData: true, subtree: true });
+    }
+
+    // Status bar bindings
+    const sbDiagBtn = $('sb-diag-btn');
+    if (sbDiagBtn) sbDiagBtn.onclick = () => { const d = $('run-diag-btn'); if (d) d.click(); };
+    const sbLangBtn = $('sb-lang-btn');
+    if (sbLangBtn) sbLangBtn.onclick = () => {
+      const langs = ['en', 'fa', 'es', 'tr'];
+      const idx = langs.indexOf(state.lang);
+      applyLanguage(langs[(idx + 1) % langs.length]);
+    };
+    const sbSearchBtn = $('sb-search-btn');
+    if (sbSearchBtn) sbSearchBtn.onclick = () => openSearch();
+    const homeDiagCard = $('home-diag-card');
+    if (homeDiagCard) homeDiagCard.onclick = () => { const d = $('run-diag-btn'); if (d) d.click(); };
+
+    // Copy button instant check feedback
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pane-actions button');
+      if (!btn) return;
+      if (/copy/i.test(btn.textContent || '')) {
+        btn.classList.add('copied-flash');
+        setTimeout(() => btn.classList.remove('copied-flash'), 900);
+      }
+    });
+
+    // Update bgOptIndigo label to Electric Blue across all 4 languages
+    if (i18n.en) i18n.en.bgOptIndigo = 'Electric Blue';
+    if (i18n.fa) i18n.fa.bgOptIndigo = 'آبی الکتریک';
+    if (i18n.es) i18n.es.bgOptIndigo = 'Azul Eléctrico';
+    if (i18n.tr) i18n.tr.bgOptIndigo = 'Elektrik Mavi';
+
+    // Re-apply initial state for status bar and home favorites
+    applyLanguage(state.lang);
+    updateStatusBar();
+    renderHomeFavorites();
 
   </script>
 </body>

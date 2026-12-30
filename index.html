@@ -1527,6 +1527,53 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* Parent Studio Footer */
+    .studio-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+      padding: 0.25rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .studio-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding-inline: 0.2rem;
+      transition: color var(--transition), text-decoration-color var(--transition);
+    }
+    .studio-footer a:hover,
+    .studio-footer a:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .studio-sep {
+      color: var(--text-subtle);
+      opacity: 0.6;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      .studio-footer {
+        padding-inline: 0.65rem;
+        gap: 0 0.5rem;
+        font-size: 0.75rem;
+      }
+      .studio-sep {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2511,6 +2558,13 @@
       </div>
     </section>
 
+    <!-- Parent Studio Attribution & Contact -->
+    <div class="studio-footer">
+      <a href="https://arazj83.github.io/jadidi-studio/" target="_blank" rel="noopener noreferrer" data-i18n="partOfStudio">Part of <bdi dir="ltr">Jadidi Studio</bdi></a>
+      <span class="studio-sep" aria-hidden="true">·</span>
+      <a href="mailto:jadidiaraz04@gmail.com"><bdi dir="ltr">jadidiaraz04@gmail.com</bdi></a>
+    </div>
+
     <!-- VS Code-style Bottom Status Bar -->
     <footer id="ide-status-bar" aria-label="Status Bar">
       <div class="sb-group">
@@ -2603,7 +2657,7 @@
         f1Title: '🚀 100% Local Processing', f1Desc: 'All data transformations, crypto hashing, and AI segmentation execute locally in your browser without sending files to any server.',
         f2Title: '🛠️ 39 Categorized Tools', f2Desc: 'Organized into AI & Vision, Formatters & Data, Encoders & Security, Web & Media, and Calculators & Generators.',
         f3Title: '🌍 4 Languages + RTL', f3Desc: 'Full interface support for English, Persian (فارسی), Spanish (Español), and Turkish (Türkçe) with automatic RTL switching.',
-        scSearch: 'Search', scTheme: 'Theme', scBg: 'BG Remover', heroBadge: '● 39 Tools • 100% Client-Side • 4 Languages', footerCredit: 'Built with 🚀 by Araz Jadidi', tBgRemover: 'AI Background Remover', bOnDevice: 'ON-DEVICE', tJson: 'JSON Formatter', tXml: 'XML Formatter', tSql: 'SQL Formatter', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV to JSON', tJsonToCsv: 'JSON to CSV', tTree: 'JSON Tree Viewer', tTimestamp: 'Unix Timestamp', tBase64: 'Base64 Encode/Decode', tUrl: 'URL Encode/Decode', tEntities: 'HTML Entities', tJwt: 'JWT Decoder', tHash: 'Hash Generator (SHA)', tPassword: 'Password Generator', tUuid: 'UUID Generator', tImgCompress: 'Image Compressor', tQr: 'QR Code Generator', tHtmlPrev: 'HTML Live Preview', tHtmlMini: 'HTML Minifier', tCssMini: 'CSS Minifier', tJsMini: 'JS Minifier', tMarkdown: 'Markdown Preview', tDiff: 'Text Diff Checker', tRegex: 'Regex Tester', tColor: 'Color Converter', tWords: 'Word Counter', tCase: 'Case Converter', tBaseConv: 'Number Base Converter', tLorem: 'Lorem Ipsum Generator', tAspect: 'Aspect Ratio Calculator', introQuote: 'Great tools don’t just save time—they keep your ideas yours.', bgDesc: 'Isolates foreground subjects and removes backdrops client-side using WASM/WebGPU models with zero server uploads.', bgBackdropLabel: 'Backdrop:', bgOptTrans: 'Transparent (PNG)', bgOptWhite: 'Solid White', bgOptBlack: 'Solid Black', bgOptIndigo: 'Indigo Accent', bgDownload: 'Download PNG', bgDropTitle: 'Drop an image here or click to browse', bgDropSub: 'Supports JPG, PNG, and WebP (Up to 15MB)', bgOrig: 'Original', bgResult: 'Background Removed'
+        scSearch: 'Search', scTheme: 'Theme', scBg: 'BG Remover', heroBadge: '● 39 Tools • 100% Client-Side • 4 Languages', footerCredit: 'Built with 🚀 by Araz Jadidi', partOfStudio: 'Part of Jadidi Studio', tBgRemover: 'AI Background Remover', bOnDevice: 'ON-DEVICE', tJson: 'JSON Formatter', tXml: 'XML Formatter', tSql: 'SQL Formatter', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV to JSON', tJsonToCsv: 'JSON to CSV', tTree: 'JSON Tree Viewer', tTimestamp: 'Unix Timestamp', tBase64: 'Base64 Encode/Decode', tUrl: 'URL Encode/Decode', tEntities: 'HTML Entities', tJwt: 'JWT Decoder', tHash: 'Hash Generator (SHA)', tPassword: 'Password Generator', tUuid: 'UUID Generator', tImgCompress: 'Image Compressor', tQr: 'QR Code Generator', tHtmlPrev: 'HTML Live Preview', tHtmlMini: 'HTML Minifier', tCssMini: 'CSS Minifier', tJsMini: 'JS Minifier', tMarkdown: 'Markdown Preview', tDiff: 'Text Diff Checker', tRegex: 'Regex Tester', tColor: 'Color Converter', tWords: 'Word Counter', tCase: 'Case Converter', tBaseConv: 'Number Base Converter', tLorem: 'Lorem Ipsum Generator', tAspect: 'Aspect Ratio Calculator', introQuote: 'Great tools don’t just save time—they keep your ideas yours.', bgDesc: 'Isolates foreground subjects and removes backdrops client-side using WASM/WebGPU models with zero server uploads.', bgBackdropLabel: 'Backdrop:', bgOptTrans: 'Transparent (PNG)', bgOptWhite: 'Solid White', bgOptBlack: 'Solid Black', bgOptIndigo: 'Indigo Accent', bgDownload: 'Download PNG', bgDropTitle: 'Drop an image here or click to browse', bgDropSub: 'Supports JPG, PNG, and WebP (Up to 15MB)', bgOrig: 'Original', bgResult: 'Background Removed'
       },
       fa: {
         dir: 'rtl', bdJson: 'فرمت‌دهی، فشرده‌سازی و اعتبارسنجی JSON به‌صورت محلی با نمایش دقیق خطاها.', bdBg: 'جداسازی سوژه با مدل‌های WASM/WebGPU در مرورگر بدون هیچ آپلودی.', bdJwt: 'بررسی هدر و پیلود JWT به‌صورت آفلاین همراه با هشدار عدم تایید امضا.', bdRegex: 'تست عبارات باقاعده، فلگ‌ها و هایلایت زنده تطابق‌ها داخل مرورگر.', bdHash: 'تولید هش‌های SHA-1، SHA-256 و SHA-512 با Web Crypto API.', bdDiag: 'اجرای تست خودکار روی موتورهای فرمت‌دهی، رمزنگاری و امنیت.', cmdPlaceholder: 'جست‌وجو در ۳۹ ابزار...', sbClient: '۱۰۰٪ پردازش محلی', sbTools: '۳۹ ابزار', sbDiag: 'تست خودکار', favTitle: 'علاقه‌مندی‌ها', hubQuickTitle: 'دسترسی سریع', hubNoFav: 'برای پین کردن، کنار ابزار روی ★ بزنید', bLocal: 'محلی', home: 'خانه', search: 'جستجوی ابزارها...', privacy: '۱۰۰٪ پردازش محلی و امن',
@@ -2615,7 +2669,7 @@
         f1Title: '🚀 پردازش ۱۰۰٪ محلی', f1Desc: 'تمام تبدیل‌ها، هش‌سازی رمزنگاری و هوش مصنوعی بدون آپلود روی سرور مستقیماً داخل مرورگر شما انجام می‌شود.',
         f2Title: '🛠️ ۳۹ ابزار دسته‌بندی‌شده', f2Desc: 'مرتب‌شده در ۵ دسته‌بندی تخصصی شامل هوش مصنوعی، داده‌ها، امنیت، وب و رسانه، و محاسبه‌گرها.',
         f3Title: '🌍 ۴ زبان + پشتیبانی از راست‌چین', f3Desc: 'پشتیبانی کامل از انگلیسی، فارسی، اسپانیایی و ترکی استانبولی با تغییر جهت خودکار صفحه (RTL).',
-        scSearch: 'جستجو', scTheme: 'تم', scBg: 'حذف پس‌زمینه', heroBadge: '● ۳۹ ابزار • پردازش کاملاً محلی • ۴ زبان', footerCredit: 'ساخته‌شده با 🚀 توسط آراز جدیدی', tBgRemover: 'حذف‌کننده پس‌زمینه', bOnDevice: 'محلی', tJson: 'فرمت‌دهنده JSON', tXml: 'فرمت‌دهنده XML', tSql: 'فرمت‌دهنده SQL', tYaml: 'تبدیل YAML ↔ JSON', tCsvToJson: 'CSV به JSON', tJsonToCsv: 'JSON به CSV', tTree: 'نمایش درختی JSON', tTimestamp: 'تبدیل Timestamp', tBase64: 'رمزنگاری/رمزگشایی Base64', tUrl: 'کدگذاری/رمزگشایی URL', tEntities: 'موجودیت‌های HTML', tJwt: 'رمزگشای JWT', tHash: 'تولید هش (SHA)', tPassword: 'تولید رمز عبور', tUuid: 'تولید UUID', tImgCompress: 'فشرده‌ساز تصویر', tQr: 'تولید QR Code', tHtmlPrev: 'پیش‌نمایش زنده HTML', tHtmlMini: 'فشرده‌ساز HTML', tCssMini: 'فشرده‌ساز CSS', tJsMini: 'فشرده‌ساز JS', tMarkdown: 'پیش‌نمایش Markdown', tDiff: 'مقایسه متن (Diff)', tRegex: 'تست‌کننده Regex', tColor: 'تبدیل رنگ', tWords: 'شمارنده کلمات', tCase: 'تبدیل حروف', tBaseConv: 'تبدیل مبنای عدد', tLorem: 'تولید متن لورم', tAspect: 'محاسبه نسبت تصویر', introQuote: 'ابزارهای بزرگ فقط زمان نمی‌خرند؛ ایده‌های شما را در دستان خودتان نگه می‌دارند.', bgDesc: 'سوژه تصویر را جدا کرده و پس‌زمینه را به‌صورت کاملاً محلی با مدل‌های WASM/WebGPU و بدون ارسال به سرور حذف می‌کند.', bgBackdropLabel: 'پس‌زمینه:', bgOptTrans: 'شفاف (PNG)', bgOptWhite: 'سفید یکدست', bgOptBlack: 'مشکی یکدست', bgOptIndigo: 'نیلی شاخص', bgDownload: 'دانلود PNG', bgDropTitle: 'تصویر را اینجا رها کنید یا برای انتخاب کلیک کنید', bgDropSub: 'پشتیبانی از JPG، PNG و WebP (تا ۱۵ مگابایت)', bgOrig: 'اصلی', bgResult: 'پس‌زمینه حذف‌شده'
+        scSearch: 'جستجو', scTheme: 'تم', scBg: 'حذف پس‌زمینه', heroBadge: '● ۳۹ ابزار • پردازش کاملاً محلی • ۴ زبان', footerCredit: 'ساخته‌شده با 🚀 توسط آراز جدیدی', partOfStudio: 'بخشی از مجموعه جدیدی استودیو | Jadidi Studio', tBgRemover: 'حذف‌کننده پس‌زمینه', bOnDevice: 'محلی', tJson: 'فرمت‌دهنده JSON', tXml: 'فرمت‌دهنده XML', tSql: 'فرمت‌دهنده SQL', tYaml: 'تبدیل YAML ↔ JSON', tCsvToJson: 'CSV به JSON', tJsonToCsv: 'JSON به CSV', tTree: 'نمایش درختی JSON', tTimestamp: 'تبدیل Timestamp', tBase64: 'رمزنگاری/رمزگشایی Base64', tUrl: 'کدگذاری/رمزگشایی URL', tEntities: 'موجودیت‌های HTML', tJwt: 'رمزگشای JWT', tHash: 'تولید هش (SHA)', tPassword: 'تولید رمز عبور', tUuid: 'تولید UUID', tImgCompress: 'فشرده‌ساز تصویر', tQr: 'تولید QR Code', tHtmlPrev: 'پیش‌نمایش زنده HTML', tHtmlMini: 'فشرده‌ساز HTML', tCssMini: 'فشرده‌ساز CSS', tJsMini: 'فشرده‌ساز JS', tMarkdown: 'پیش‌نمایش Markdown', tDiff: 'مقایسه متن (Diff)', tRegex: 'تست‌کننده Regex', tColor: 'تبدیل رنگ', tWords: 'شمارنده کلمات', tCase: 'تبدیل حروف', tBaseConv: 'تبدیل مبنای عدد', tLorem: 'تولید متن لورم', tAspect: 'محاسبه نسبت تصویر', introQuote: 'ابزارهای بزرگ فقط زمان نمی‌خرند؛ ایده‌های شما را در دستان خودتان نگه می‌دارند.', bgDesc: 'سوژه تصویر را جدا کرده و پس‌زمینه را به‌صورت کاملاً محلی با مدل‌های WASM/WebGPU و بدون ارسال به سرور حذف می‌کند.', bgBackdropLabel: 'پس‌زمینه:', bgOptTrans: 'شفاف (PNG)', bgOptWhite: 'سفید یکدست', bgOptBlack: 'مشکی یکدست', bgOptIndigo: 'نیلی شاخص', bgDownload: 'دانلود PNG', bgDropTitle: 'تصویر را اینجا رها کنید یا برای انتخاب کلیک کنید', bgDropSub: 'پشتیبانی از JPG، PNG و WebP (تا ۱۵ مگابایت)', bgOrig: 'اصلی', bgResult: 'پس‌زمینه حذف‌شده'
       },
       es: {
         dir: 'ltr', bdJson: 'Formatea, minifica y valida JSON localmente con posición exacta de errores.', bdBg: 'Aísla sujetos con WASM/WebGPU en el navegador sin subir archivos.', bdJwt: 'Inspecciona cabecera y payload sin conexión con aviso de firma.', bdRegex: 'Prueba expresiones regulares y coincidencias en vivo en tu navegador.', bdHash: 'Calcula hashes SHA-1, SHA-256 y SHA-512 con Web Crypto API.', bdDiag: 'Ejecuta comprobaciones automáticas en formateadores y seguridad.', cmdPlaceholder: 'Buscar 39 herramientas...', sbClient: '100% Local', sbTools: '39 Herramientas', sbDiag: 'Autoprueba', favTitle: 'Favoritos', hubQuickTitle: 'ACCESO RÁPIDO', hubNoFav: 'Marca ★ en cualquier herramienta para fijarla', bLocal: 'local', home: 'Inicio', search: 'Buscar herramientas...', privacy: '100% Privacidad Local',
@@ -2627,7 +2681,7 @@
         f1Title: '🚀 100% Procesamiento Local', f1Desc: 'Todas las transformaciones y la IA se ejecutan en tu navegador sin enviar datos a servidores.',
         f2Title: '🛠️ 39 Herramientas por Categoría', f2Desc: 'Organizadas en IA, Datos, Seguridad, Web y Multimedia, y Calculadoras.',
         f3Title: '🌍 4 Idiomas + RTL', f3Desc: 'Soporte completo para inglés, persa, español y turco con cambio automático de dirección.',
-        scSearch: 'Buscar', scTheme: 'Tema', scBg: 'Quitar Fondo', heroBadge: '● 39 Herramientas • 100% Local • 4 Idiomas', footerCredit: 'Creado con 🚀 por Araz Jadidi', tBgRemover: 'Eliminador de Fondo IA', bOnDevice: 'LOCAL', tJson: 'Formateador JSON', tXml: 'Formateador XML', tSql: 'Formateador SQL', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV a JSON', tJsonToCsv: 'JSON a CSV', tTree: 'Visor de Árbol JSON', tTimestamp: 'Marca de Tiempo Unix', tBase64: 'Codificar/Decodificar Base64', tUrl: 'Codificar/Decodificar URL', tEntities: 'Entidades HTML', tJwt: 'Decodificador JWT', tHash: 'Generador Hash (SHA)', tPassword: 'Generador de Contraseñas', tUuid: 'Generador UUID', tImgCompress: 'Compresor de Imágenes', tQr: 'Generador QR', tHtmlPrev: 'Vista Previa HTML', tHtmlMini: 'Minificador HTML', tCssMini: 'Minificador CSS', tJsMini: 'Minificador JS', tMarkdown: 'Vista Previa Markdown', tDiff: 'Comparador de Texto', tRegex: 'Probador Regex', tColor: 'Convertidor de Color', tWords: 'Contador de Palabras', tCase: 'Convertidor de Mayúsculas', tBaseConv: 'Convertidor de Bases', tLorem: 'Generador Lorem Ipsum', tAspect: 'Calculadora de Proporción', introQuote: 'Las grandes herramientas no solo ahorran tiempo: mantienen tus ideas solo tuyas.', bgDesc: 'Aísla el sujeto principal y elimina el fondo en tu dispositivo con modelos WASM/WebGPU, sin subir nada al servidor.', bgBackdropLabel: 'Fondo:', bgOptTrans: 'Transparente (PNG)', bgOptWhite: 'Blanco sólido', bgOptBlack: 'Negro sólido', bgOptIndigo: 'Índigo', bgDownload: 'Descargar PNG', bgDropTitle: 'Arrastra una imagen aquí o haz clic para elegir', bgDropSub: 'Admite JPG, PNG y WebP (hasta 15 MB)', bgOrig: 'Original', bgResult: 'Fondo eliminado'
+        scSearch: 'Buscar', scTheme: 'Tema', scBg: 'Quitar Fondo', heroBadge: '● 39 Herramientas • 100% Local • 4 Idiomas', footerCredit: 'Creado con 🚀 por Araz Jadidi', partOfStudio: 'Parte de Jadidi Studio', tBgRemover: 'Eliminador de Fondo IA', bOnDevice: 'LOCAL', tJson: 'Formateador JSON', tXml: 'Formateador XML', tSql: 'Formateador SQL', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV a JSON', tJsonToCsv: 'JSON a CSV', tTree: 'Visor de Árbol JSON', tTimestamp: 'Marca de Tiempo Unix', tBase64: 'Codificar/Decodificar Base64', tUrl: 'Codificar/Decodificar URL', tEntities: 'Entidades HTML', tJwt: 'Decodificador JWT', tHash: 'Generador Hash (SHA)', tPassword: 'Generador de Contraseñas', tUuid: 'Generador UUID', tImgCompress: 'Compresor de Imágenes', tQr: 'Generador QR', tHtmlPrev: 'Vista Previa HTML', tHtmlMini: 'Minificador HTML', tCssMini: 'Minificador CSS', tJsMini: 'Minificador JS', tMarkdown: 'Vista Previa Markdown', tDiff: 'Comparador de Texto', tRegex: 'Probador Regex', tColor: 'Convertidor de Color', tWords: 'Contador de Palabras', tCase: 'Convertidor de Mayúsculas', tBaseConv: 'Convertidor de Bases', tLorem: 'Generador Lorem Ipsum', tAspect: 'Calculadora de Proporción', introQuote: 'Las grandes herramientas no solo ahorran tiempo: mantienen tus ideas solo tuyas.', bgDesc: 'Aísla el sujeto principal y elimina el fondo en tu dispositivo con modelos WASM/WebGPU, sin subir nada al servidor.', bgBackdropLabel: 'Fondo:', bgOptTrans: 'Transparente (PNG)', bgOptWhite: 'Blanco sólido', bgOptBlack: 'Negro sólido', bgOptIndigo: 'Índigo', bgDownload: 'Descargar PNG', bgDropTitle: 'Arrastra una imagen aquí o haz clic para elegir', bgDropSub: 'Admite JPG, PNG y WebP (hasta 15 MB)', bgOrig: 'Original', bgResult: 'Fondo eliminado'
       },
       tr: {
         dir: 'ltr', bdJson: 'JSON verilerini yerel olarak biçimlendirin, küçültün ve doğrulayın.', bdBg: 'Yükleme olmadan tarayıcıda WASM/WebGPU ile arka planı ayırın.', bdJwt: 'İmza uyarısıyla başlık ve yükü çevrimdışı inceleyin.', bdRegex: 'İfadeleri ve canlı eşleşmeleri tarayıcınızda test edin.', bdHash: 'Web Crypto API ile SHA-1, SHA-256 ve SHA-512 özetleri üretin.', bdDiag: 'Temel biçimlendirici ve güvenlik araçlarında otomatik test çalıştırın.', cmdPlaceholder: '39 araçta ara...', sbClient: '%100 Yerel', sbTools: '39 Araç', sbDiag: 'Otomatik Test', favTitle: 'Favoriler', hubQuickTitle: 'HIZLI ERİŞİM', hubNoFav: 'Sabitlemek için aracın yanındaki ★ simgesine tıklayın', bLocal: 'yerel', home: 'Ana Sayfa', search: 'Araç ara...', privacy: '%100 İstemci Taraflı Gizlilik',
@@ -2639,7 +2693,7 @@
         f1Title: '🚀 %100 Yerel İşlem', f1Desc: 'Tüm işlemler ve yapay zeka modelleri sunucuya dosya yüklemeden tarayıcınızda çalışır.',
         f2Title: '🛠️ 39 Kategorize Araç', f2Desc: 'Yapay Zeka, Veri, Güvenlik, Web/Medya ve Hesaplayıcılar olarak düzenlenmiştir.',
         f3Title: '🌍 4 Dil + RTL Desteği', f3Desc: 'İngilizce, Farsça, İspanyolca ve Türkçe tam arayüz desteği.',
-        scSearch: 'Ara', scTheme: 'Tema', scBg: 'Arka Plan', heroBadge: '● 39 Araç • %100 Yerel • 4 Dil', footerCredit: 'Araz Jadidi tarafından 🚀 ile geliştirildi', tBgRemover: 'Yapay Zeka Arka Plan Silici', bOnDevice: 'YEREL', tJson: 'JSON Biçimlendirici', tXml: 'XML Biçimlendirici', tSql: 'SQL Biçimlendirici', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV → JSON', tJsonToCsv: 'JSON → CSV', tTree: 'JSON Ağaç Görünümü', tTimestamp: 'Unix Zaman Damgası', tBase64: 'Base64 Kodla/Çöz', tUrl: 'URL Kodla/Çöz', tEntities: 'HTML Varlıkları', tJwt: 'JWT Çözücü', tHash: 'Hash Üretici (SHA)', tPassword: 'Şifre Üretici', tUuid: 'UUID Üretici', tImgCompress: 'Görsel Sıkıştırıcı', tQr: 'QR Kod Üretici', tHtmlPrev: 'Canlı HTML Önizleme', tHtmlMini: 'HTML Küçültücü', tCssMini: 'CSS Küçültücü', tJsMini: 'JS Küçültücü', tMarkdown: 'Markdown Önizleme', tDiff: 'Metin Karşılaştırma', tRegex: 'Regex Test Aracı', tColor: 'Renk Dönüştürücü', tWords: 'Kelime Sayacı', tCase: 'Harf Dönüştürücü', tBaseConv: 'Sayı Tabanı Dönüştürücü', tLorem: 'Lorem Ipsum Üretici', tAspect: 'En-Boy Oranı Hesaplayıcı', introQuote: 'İyi araçlar sadece zaman kazandırmaz; fikirlerinizi yalnızca size ait tutar.', bgDesc: 'Ön plandaki nesneyi ayırır ve sunucuya yükleme yapmadan WASM/WebGPU modelleriyle arka planı tarayıcıda siler.', bgBackdropLabel: 'Arka plan:', bgOptTrans: 'Şeffaf (PNG)', bgOptWhite: 'Düz Beyaz', bgOptBlack: 'Düz Siyah', bgOptIndigo: 'İndigo Vurgu', bgDownload: 'PNG İndir', bgDropTitle: 'Görseli buraya bırakın veya seçmek için tıklayın', bgDropSub: 'JPG, PNG ve WebP destekler (15 MB’a kadar)', bgOrig: 'Orijinal', bgResult: 'Arka Plan Silindi'
+        scSearch: 'Ara', scTheme: 'Tema', scBg: 'Arka Plan', heroBadge: '● 39 Araç • %100 Yerel • 4 Dil', footerCredit: 'Araz Jadidi tarafından 🚀 ile geliştirildi', partOfStudio: "Jadidi Studio'nun bir parçası", tBgRemover: 'Yapay Zeka Arka Plan Silici', bOnDevice: 'YEREL', tJson: 'JSON Biçimlendirici', tXml: 'XML Biçimlendirici', tSql: 'SQL Biçimlendirici', tYaml: 'YAML ↔ JSON', tCsvToJson: 'CSV → JSON', tJsonToCsv: 'JSON → CSV', tTree: 'JSON Ağaç Görünümü', tTimestamp: 'Unix Zaman Damgası', tBase64: 'Base64 Kodla/Çöz', tUrl: 'URL Kodla/Çöz', tEntities: 'HTML Varlıkları', tJwt: 'JWT Çözücü', tHash: 'Hash Üretici (SHA)', tPassword: 'Şifre Üretici', tUuid: 'UUID Üretici', tImgCompress: 'Görsel Sıkıştırıcı', tQr: 'QR Kod Üretici', tHtmlPrev: 'Canlı HTML Önizleme', tHtmlMini: 'HTML Küçültücü', tCssMini: 'CSS Küçültücü', tJsMini: 'JS Küçültücü', tMarkdown: 'Markdown Önizleme', tDiff: 'Metin Karşılaştırma', tRegex: 'Regex Test Aracı', tColor: 'Renk Dönüştürücü', tWords: 'Kelime Sayacı', tCase: 'Harf Dönüştürücü', tBaseConv: 'Sayı Tabanı Dönüştürücü', tLorem: 'Lorem Ipsum Üretici', tAspect: 'En-Boy Oranı Hesaplayıcı', introQuote: 'İyi araçlar sadece zaman kazandırmaz; fikirlerinizi yalnızca size ait tutar.', bgDesc: 'Ön plandaki nesneyi ayırır ve sunucuya yükleme yapmadan WASM/WebGPU modelleriyle arka planı tarayıcıda siler.', bgBackdropLabel: 'Arka plan:', bgOptTrans: 'Şeffaf (PNG)', bgOptWhite: 'Düz Beyaz', bgOptBlack: 'Düz Siyah', bgOptIndigo: 'İndigo Vurgu', bgDownload: 'PNG İndir', bgDropTitle: 'Görseli buraya bırakın veya seçmek için tıklayın', bgDropSub: 'JPG, PNG ve WebP destekler (15 MB’a kadar)', bgOrig: 'Orijinal', bgResult: 'Arka Plan Silindi'
       }
     };
 
@@ -2652,7 +2706,13 @@
       $('lang-switcher').value = lang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
+        if (dict[key]) {
+          if (key === 'partOfStudio') {
+            el.innerHTML = escapeHtml(dict[key]).replace('Jadidi Studio', '<bdi dir="ltr">Jadidi Studio</bdi>');
+          } else {
+            el.textContent = dict[key];
+          }
+        }
       });
       if (state.activeTool === 'home') $('current-tool-title').textContent = dict.home;
     }
